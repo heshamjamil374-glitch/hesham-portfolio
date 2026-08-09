@@ -1,0 +1,342 @@
+"use client";
+
+import { FormEvent, useState } from "react";
+import { motion } from "framer-motion";
+import { Mail, Phone, MapPin, ArrowRight } from "lucide-react";
+import {
+  FacebookIcon,
+  LinkedinIcon,
+  InstagramIcon,
+  YoutubeIcon,
+} from "@/components/ui/BrandIcons";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Reveal } from "@/components/motion/Reveal";
+import { MagneticButton } from "@/components/motion/MagneticButton";
+import { cn } from "@/lib/utils";
+
+type FormState = {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+};
+
+type Errors = Partial<Record<keyof FormState, string>>;
+
+const initialState: FormState = { name: "", email: "", subject: "", message: "" };
+
+const CONTACT_EMAIL = "heshamjamil374@gmail.com";
+const CONTACT_PHONE = "03709028393";
+
+const infoRows = [
+  {
+    icon: Mail,
+    label: "Email",
+    value: CONTACT_EMAIL,
+    href: `mailto:${CONTACT_EMAIL}`,
+  },
+  {
+    icon: Phone,
+    label: "Phone",
+    value: CONTACT_PHONE,
+    href: `tel:${CONTACT_PHONE}`,
+  },
+  {
+    icon: MapPin,
+    label: "Based In",
+    value: "Islamabad, Pakistan",
+    href: undefined,
+  },
+];
+
+const socialLinks = [
+  {
+    platform: "Facebook",
+    url: "https://www.facebook.com/share/1MhTipDeY2/",
+    icon: FacebookIcon,
+  },
+  {
+    platform: "LinkedIn",
+    url: "https://www.linkedin.com/in/hesham-jamil-franchisewala-a31630345?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    icon: LinkedinIcon,
+  },
+  {
+    platform: "Instagram",
+    url: "https://www.instagram.com/heshamjamilfranchisewala?igsh=d3Y0cGtoZGIxeGY2",
+    icon: InstagramIcon,
+  },
+  {
+    platform: "YouTube",
+    url: "https://youtube.com/@heshamjamil-d3t?si=xi921uwXgzquAQoy",
+    icon: YoutubeIcon,
+  },
+];
+
+function validate(form: FormState): Errors {
+  const errors: Errors = {};
+  if (!form.name.trim()) errors.name = "Please enter your name.";
+  if (!form.email.trim()) {
+    errors.email = "Please enter your email.";
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+    errors.email = "Please enter a valid email address.";
+  }
+  if (!form.subject.trim()) errors.subject = "Please enter a subject.";
+  if (!form.message.trim() || form.message.trim().length < 10) {
+    errors.message = "Message should be at least 10 characters.";
+  }
+  return errors;
+}
+
+function buildMailto(form: FormState) {
+  const subject = encodeURIComponent(form.subject);
+  const body = encodeURIComponent(
+    `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
+  );
+  return `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+}
+
+export function Contact() {
+  const [form, setForm] = useState<FormState>(initialState);
+  const [errors, setErrors] = useState<Errors>({});
+  const [status, setStatus] = useState<"idle" | "ready">("idle");
+
+  function handleChange(field: keyof FormState, value: string) {
+    setForm((f) => ({ ...f, [field]: value }));
+  }
+
+  function handleSubmit(e: FormEvent) {
+    e.preventDefault();
+    const validation = validate(form);
+    setErrors(validation);
+    if (Object.keys(validation).length === 0) {
+      window.location.href = buildMailto(form);
+      setStatus("ready");
+      setForm(initialState);
+      setTimeout(() => setStatus("idle"), 5000);
+    }
+  }
+
+  const inputClass = (hasError?: string) =>
+    cn(
+      "rounded-lg bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-[#5b6b85] outline-none ring-1 ring-white/10 transition-all focus:ring-2 focus:ring-[#4F8CFF]",
+      hasError && "ring-2 ring-red-400/60"
+    );
+
+  return (
+    <section id="contact" className="section-padding relative">
+      <div className="container-px mx-auto max-w-[87.5rem]">
+        <SectionHeading
+          eyebrow="Let's Build Something"
+          title="Let's build something that pays for itself."
+          description="Tell me about your business, product or automation idea — I'll help identify where technology can save time, improve operations and create measurable value."
+        />
+
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+          {/* Left — Let's Connect */}
+          <Reveal direction="right">
+            <div className="relative flex h-full flex-col gap-8 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-8 sm:p-9">
+              <div className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-[#4F8CFF]/10 blur-3xl" />
+
+              <div className="relative">
+                <div className="mb-3 flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#4F8CFF] shadow-[0_0_8px_#4F8CFF]" />
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#4F8CFF]">
+                    Let&apos;s Connect
+                  </span>
+                </div>
+                <h3 className="font-display text-2xl font-semibold leading-tight text-white sm:text-3xl">
+                  Have an idea?
+                  <br />
+                  Let&apos;s turn it into something real.
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
+                  Whether you&apos;re looking to automate a business process,
+                  build an AI system, launch a digital product, or create
+                  something completely new — I&apos;m open to ambitious ideas
+                  and meaningful projects.
+                </p>
+              </div>
+
+              {/* Contact details */}
+              <div className="relative flex flex-col gap-5 border-t border-white/10 pt-6">
+                {infoRows.map((row) => {
+                  const content = (
+                    <div className="flex items-center gap-4">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#4F8CFF]/15 text-[#4F8CFF]">
+                        <row.icon size={16} />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#94A3B8]">
+                          {row.label}
+                        </p>
+                        <p className="truncate text-sm font-semibold text-white">
+                          {row.value}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                  return row.href ? (
+                    <a
+                      key={row.label}
+                      href={row.href}
+                      className="group transition-opacity duration-300 hover:opacity-80"
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <div key={row.label}>{content}</div>
+                  );
+                })}
+              </div>
+
+              {/* Availability */}
+              <div className="relative rounded-xl border border-white/10 bg-white/[0.02] px-5 py-4">
+                <div className="flex items-center gap-2">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#00C8FF] opacity-60" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#00C8FF]" />
+                  </span>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-white">
+                    Available For New Projects
+                  </p>
+                </div>
+                <p className="mt-2 text-xs leading-relaxed text-[#94A3B8]">
+                  Currently open to selected AI automation, software and
+                  digital product opportunities.
+                </p>
+              </div>
+
+              {/* Social */}
+              <div className="relative border-t border-white/10 pt-6">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#94A3B8]">
+                  Find Me Online
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-[#94A3B8]">
+                  Most of my work, projects and digital experiments are
+                  shared across my social channels.
+                </p>
+                <div className="mt-4 flex items-center gap-3">
+                  {socialLinks.map((s) => (
+                    <a
+                      key={s.platform}
+                      href={s.url}
+                      aria-label={s.platform}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-[#94A3B8] transition-all duration-300 hover:-translate-y-1 hover:border-[#4F8CFF]/40 hover:text-[#4F8CFF] hover:shadow-[0_0_16px_-4px_rgba(79,140,255,0.5)]"
+                    >
+                      <s.icon size={16} />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Right — Form */}
+          <Reveal direction="left">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-8 sm:p-9">
+              <div className="mb-6">
+                <div className="mb-2 flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#4F8CFF] shadow-[0_0_8px_#4F8CFF]" />
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#4F8CFF]">
+                    Start A Conversation
+                  </span>
+                </div>
+                <p className="text-sm text-[#94A3B8]">
+                  Have a project in mind? Send the details and I&apos;ll get
+                  back to you.
+                </p>
+              </div>
+
+              <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <div className="flex flex-col gap-2">
+                    <label htmlFor="name" className="text-xs font-medium text-[#94A3B8]">
+                      Name
+                    </label>
+                    <input
+                      id="name"
+                      type="text"
+                      value={form.name}
+                      onChange={(e) => handleChange("name", e.target.value)}
+                      placeholder="Your full name"
+                      className={inputClass(errors.name)}
+                    />
+                    {errors.name && <span className="text-xs text-red-400">{errors.name}</span>}
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    <label htmlFor="email" className="text-xs font-medium text-[#94A3B8]">
+                      Email
+                    </label>
+                    <input
+                      id="email"
+                      type="email"
+                      value={form.email}
+                      onChange={(e) => handleChange("email", e.target.value)}
+                      placeholder="you@company.com"
+                      className={inputClass(errors.email)}
+                    />
+                    {errors.email && <span className="text-xs text-red-400">{errors.email}</span>}
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="subject" className="text-xs font-medium text-[#94A3B8]">
+                    Subject
+                  </label>
+                  <input
+                    id="subject"
+                    type="text"
+                    value={form.subject}
+                    onChange={(e) => handleChange("subject", e.target.value)}
+                    placeholder="What's this about?"
+                    className={inputClass(errors.subject)}
+                  />
+                  {errors.subject && <span className="text-xs text-red-400">{errors.subject}</span>}
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="message" className="text-xs font-medium text-[#94A3B8]">
+                    Message
+                  </label>
+                  <textarea
+                    id="message"
+                    rows={6}
+                    value={form.message}
+                    onChange={(e) => handleChange("message", e.target.value)}
+                    placeholder="Tell me about your project, business problem or automation idea..."
+                    className={cn("resize-none", inputClass(errors.message))}
+                  />
+                  {errors.message && (
+                    <span className="text-xs text-red-400">{errors.message}</span>
+                  )}
+                </div>
+
+                <div className="mt-2 flex items-center justify-between gap-4">
+                  <MagneticButton type="submit" className="group">
+                    Send Message
+                    <ArrowRight
+                      size={15}
+                      className="transition-transform duration-300 group-hover:translate-x-1"
+                    />
+                  </MagneticButton>
+
+                  {status === "ready" && (
+                    <motion.span
+                      initial={{ opacity: 0, x: -8 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      className="text-sm font-medium text-[#00C8FF]"
+                    >
+                      Opening your email app…
+                    </motion.span>
+                  )}
+                </div>
+              </form>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}

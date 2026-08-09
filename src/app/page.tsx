@@ -1,0 +1,35 @@
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { Background } from "@/components/layout/Background";
+import { ScrollProgress } from "@/components/layout/ScrollProgress";
+import { CustomCursor } from "@/components/layout/CustomCursor";
+import { Hero } from "@/components/sections/hero/Hero";
+import { About } from "@/components/sections/About";
+import { Services } from "@/components/sections/Services";
+import { Projects } from "@/components/sections/Projects";
+import { Experience } from "@/components/sections/Experience";
+import { Skills } from "@/components/sections/Skills";
+import { Testimonials } from "@/components/sections/Testimonials";
+import { Contact } from "@/components/sections/Contact";
+
+export default function Home() {
+  return (
+    <>
+      <Background />
+      <CustomCursor />
+      <ScrollProgress />
+      <Navbar />
+      <main className="relative flex-1">
+        <Hero />
+        <About />
+        <Services />
+        <Projects />
+        <Experience />
+        <Skills />
+        <Testimonials />
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  );
+}

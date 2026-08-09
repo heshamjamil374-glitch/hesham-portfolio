@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \"const m=require\\('lucide-react'\\); console.log\\('Github' in m, 'Mail' in m, 'Github' in m\\); console.log\\(Object.keys\\(m\\).filter\\(k=>/github/i.test\\(k\\)\\)\\)\")"
+    ]
+  }
+}
