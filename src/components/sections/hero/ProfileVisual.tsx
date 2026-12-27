@@ -3,7 +3,8 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Crown, Code2 } from "lucide-react";
+import { Crown, Mic2 } from "lucide-react";
+import { identity } from "@/data/content";
 
 export function ProfileVisual() {
   const ref = useRef<HTMLDivElement>(null);
@@ -33,8 +34,7 @@ export function ProfileVisual() {
   }
 
   return (
-    <div className="relative mx-auto flex w-full max-w-[460px] items-center justify-center py-8 lg:mx-0 lg:max-w-[520px] lg:items-start lg:py-0 lg:pb-6">
-      {/* Ambient blue + violet studio lighting — sits behind the circle only */}
+    <div className="relative mx-auto flex w-full max-w-[460px] items-center justify-center py-6 lg:mx-0 lg:max-w-[520px] lg:py-0 lg:pb-8">
       <div className="absolute inset-0 -z-10 flex items-center justify-center">
         <div className="animate-pulse-glow h-[82%] w-[82%] rounded-full bg-[radial-gradient(circle,rgba(79,140,255,0.26),transparent_68%)] blur-[70px]" />
       </div>
@@ -45,19 +45,17 @@ export function ProfileVisual() {
         />
       </div>
 
-      {/* Ground shadow beneath the circle */}
       <div
         className="absolute bottom-[2%] left-1/2 -z-10 h-8 w-[50%] -translate-x-1/2 rounded-full bg-black/50 blur-2xl"
         aria-hidden
       />
 
-      {/* Circular portrait frame */}
       <div
         ref={ref}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={{ perspective: 1200 }}
-        className="relative z-10 aspect-square w-full max-w-[380px] sm:max-w-[440px] lg:max-w-[500px]"
+        className="relative z-10 aspect-square w-full max-w-[360px] sm:max-w-[430px] lg:max-w-[490px]"
       >
         <motion.div
           style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
@@ -67,25 +65,23 @@ export function ProfileVisual() {
             src="/images/hesham.png"
             alt="Hesham Jamil"
             fill
-            priority
+            preload
             sizes="(max-width: 768px) 80vw, 500px"
             className="object-cover"
             style={{ objectPosition: "50% 18%", filter: "contrast(1.05) saturate(1.06) brightness(1.02)" }}
           />
 
-          {/* Faint edge vignette for depth — never reaches the face */}
           <div
             className="pointer-events-none absolute inset-0 rounded-full shadow-[inset_0_0_60px_18px_rgba(0,0,0,0.3)]"
             aria-hidden
           />
         </motion.div>
 
-        {/* Founder info card — glass, wide horizontal 3-column, overlapping the bottom of the circle */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="glass-strong absolute -bottom-4 left-1/2 z-20 flex w-[92%] -translate-x-1/2 items-stretch rounded-2xl border border-white/10 px-2 py-4 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6),0_0_36px_-10px_rgba(79,140,255,0.16),0_0_28px_-8px_rgba(122,92,255,0.14)] sm:w-[88%] sm:px-3 sm:py-4"
+          className="glass-strong absolute -bottom-5 left-1/2 z-20 flex w-[94%] -translate-x-1/2 items-stretch rounded-2xl border border-white/10 px-2 py-4 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6),0_0_36px_-10px_rgba(79,140,255,0.16),0_0_28px_-8px_rgba(122,92,255,0.14)] sm:w-[90%] sm:px-3"
         >
           <div className="flex flex-1 flex-col items-center gap-1.5 text-center">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#2A1F4D]/70 text-[#A78BFA]">
@@ -111,17 +107,17 @@ export function ProfileVisual() {
               </svg>
             </span>
             <p className="truncate text-[11px] font-semibold text-white sm:text-xs">Pakistan</p>
-            <p className="truncate text-[9px] text-[#94A3B8] sm:text-[10px]">Islamabad</p>
+            <p className="truncate text-[9px] text-[#94A3B8] sm:text-[10px]">Abbottabad / Islamabad</p>
           </div>
 
           <div className="mx-1 w-px shrink-0 bg-white/10 sm:mx-2" />
 
           <div className="flex flex-1 flex-col items-center gap-1.5 text-center">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#2A1F4D]/70 text-[#A78BFA]">
-              <Code2 size={14} strokeWidth={2.25} />
+              <Mic2 size={14} strokeWidth={2.25} />
             </span>
-            <p className="truncate text-[11px] font-semibold text-white sm:text-xs">AI Developer</p>
-            <p className="truncate text-[9px] text-[#94A3B8] sm:text-[10px]">Automation Expert</p>
+            <p className="truncate text-[11px] font-semibold text-white sm:text-xs">Host</p>
+            <p className="truncate text-[9px] text-[#94A3B8] sm:text-[10px]">{identity.hostOf}</p>
           </div>
         </motion.div>
       </div>

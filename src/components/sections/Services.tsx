@@ -63,8 +63,8 @@ export function Services() {
       <div className="container-px mx-auto max-w-[87.5rem]">
         <SectionHeading
           eyebrow="What I Build"
-          title="Systems, experiences and content built to perform."
-          description="I combine AI engineering, automation, full-stack development and digital production to turn ideas into polished, working products."
+          title="Practical systems that save time and keep leads moving."
+          description="AI automation, agents, chatbots, and full-stack products — plus the design and content layer that makes the work client-ready."
           align="left"
         />
 

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { nav } from "@/data/content";
+import { links, nav } from "@/data/content";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
@@ -36,6 +36,29 @@ export function Navbar() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  function scrollToHash(href: string) {
+    const target = document.querySelector(href);
+    if (!target) return;
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    history.replaceState(null, "", href);
+    setActive(href);
+  }
+
+  function handleMobileNav(href: string) {
+    return (event: React.MouseEvent<HTMLAnchorElement>) => {
+      event.preventDefault();
+      setOpen(false);
+      window.setTimeout(() => scrollToHash(href), 40);
+    };
+  }
+
   return (
     <motion.header
       initial={{ y: -100, opacity: 0 }}
@@ -43,15 +66,15 @@ export function Navbar() {
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       className={cn(
         "fixed top-0 inset-x-0 z-50 transition-all duration-500",
-        scrolled ? "py-3" : "py-5"
+        scrolled || open ? "py-3" : "py-5"
       )}
     >
       <div className="container-px mx-auto max-w-[87.5rem]">
         <div
           className={cn(
             "flex items-center justify-between rounded-2xl px-5 py-3 transition-all duration-500",
-            scrolled
-              ? "glass-strong shadow-[0_8px_40px_rgba(0,0,0,0.35)]"
+            scrolled || open
+              ? "nav-panel shadow-[0_8px_40px_rgba(0,0,0,0.35)]"
               : "bg-transparent"
           )}
         >
@@ -90,16 +113,19 @@ export function Navbar() {
           </nav>
 
           <a
-            href="#contact"
+            href={links.calendly}
+            target="_blank"
+            rel="noopener noreferrer"
             className="btn-shine hidden rounded-full bg-gradient-to-r from-[#4F8CFF] to-[#7A5CFF] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_24px_rgba(79,140,255,0.35)] transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_32px_rgba(79,140,255,0.55)] lg:inline-flex"
           >
-            Let&apos;s Work Together →
+            Book a call →
           </a>
 
           <button
             aria-label="Toggle menu"
+            aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="glass flex h-10 w-10 items-center justify-center rounded-full text-white lg:hidden"
+            className="nav-panel flex h-10 w-10 items-center justify-center rounded-full text-white lg:hidden"
           >
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -115,23 +141,25 @@ export function Navbar() {
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             className="container-px mx-auto max-w-[87.5rem] overflow-hidden lg:hidden"
           >
-            <div className="glass-strong mt-3 flex flex-col gap-1 rounded-2xl p-4">
+            <div className="nav-panel mt-3 flex flex-col gap-1 rounded-2xl p-4">
               {nav.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="rounded-xl px-4 py-3 text-sm font-medium text-[#94A3B8] transition-colors hover:bg-white/[0.06] hover:text-white"
+                  onClick={handleMobileNav(item.href)}
+                  className="rounded-xl px-4 py-3 text-sm font-medium text-[#D6DEEA] transition-colors hover:bg-white/[0.06] hover:text-white"
                 >
                   {item.label}
                 </a>
               ))}
               <a
-                href="#contact"
+                href={links.calendly}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
                 className="mt-2 rounded-full bg-gradient-to-r from-[#4F8CFF] to-[#7A5CFF] px-5 py-3 text-center text-sm font-semibold text-white"
               >
-                Let&apos;s Work Together →
+                Book a call →
               </a>
             </div>
           </motion.div>

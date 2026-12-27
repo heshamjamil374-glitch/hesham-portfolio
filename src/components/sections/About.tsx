@@ -5,7 +5,7 @@ import {
   GraduationCap,
   Rocket,
   MapPin,
-  Calendar,
+  Mic2,
   Briefcase,
   Bot,
   Workflow,
@@ -16,21 +16,22 @@ import {
 } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
+import { identity } from "@/data/content";
 
 const facts = [
-  { icon: MapPin, label: "Based in", value: "Islamabad, Pakistan" },
-  { icon: Calendar, label: "Age", value: "16 years old" },
+  { icon: MapPin, label: "Based in", value: identity.location },
   { icon: Briefcase, label: "Role", value: "Founder, Franchiseee.com" },
-  { icon: Target, label: "Focus", value: "AI Automation & Full Stack" },
+  { icon: Mic2, label: "Host", value: "Franchise Insights" },
+  { icon: Target, label: "Focus", value: "AI Automation & Full-Stack" },
 ];
 
 const expertise = [
-  { icon: Bot, title: "AI Automation", text: "Systems that run without babysitting." },
-  { icon: Workflow, title: "AI Agents", text: "Intelligent, task-driven workflows." },
-  { icon: Code2, title: "Full-Stack Dev", text: "Production-grade digital products." },
-  { icon: Zap, title: "Digital Products", text: "Ideas shipped end-to-end." },
-  { icon: Palette, title: "Digital Design", text: "Premium visual experiences and modern digital interfaces." },
-  { icon: Video, title: "Video & Creative", text: "Professional video editing, motion and creative content." },
+  { icon: Bot, title: "AI Automation", text: "n8n, Make, and Zapier systems that run without babysitting." },
+  { icon: Workflow, title: "AI Agents", text: "Intelligent, task-driven workflows for real operations." },
+  { icon: Code2, title: "Full-Stack Dev", text: "Production-grade websites and web apps." },
+  { icon: Zap, title: "Lead Systems", text: "Follow-up, callbacks, and operations that keep moving." },
+  { icon: Palette, title: "Digital Design", text: "Premium visual experiences and modern interfaces." },
+  { icon: Video, title: "Video & Creative", text: "Interview production, editing, and digital content." },
 ];
 
 export function About() {
@@ -39,56 +40,51 @@ export function About() {
       <div className="container-px mx-auto max-w-[87.5rem]">
         <SectionHeading
           eyebrow="About Me"
-          title="Building at the intersection of AI and software engineering."
-          description="A founder-engineer from Islamabad, Pakistan, turning complex business problems into automated, revenue-generating systems."
+          title="A founder-engineer building practical AI for real businesses."
+          description="Hesham Jamil, also known as Hesham Jamil FranchiseWala, designs automations, agents, and products that save teams time."
         />
 
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-          {/* Story + mission cards */}
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
           <div className="flex flex-col gap-5">
             <Reveal direction="right">
               <p className="text-base leading-relaxed text-[#94A3B8] sm:text-lg">
-                I&apos;m Hesham Jamil, a 16-year-old AI Automation Engineer and
-                Full Stack Developer based in Islamabad, Pakistan, and the
-                founder of{" "}
-                <span className="font-semibold text-white">Franchiseee.com</span>.
-                I started coding out of curiosity and quickly became obsessed
-                with one question: how much of a business can be automated
-                without losing the human touch that makes it work.
+                I&apos;m {identity.name}, an AI Automation Engineer and Full-Stack
+                Developer based in {identity.location}. I&apos;m the founder of{" "}
+                <span className="font-semibold text-white">Franchiseee.com</span> and
+                the host of{" "}
+                <span className="font-semibold text-white">Franchise Insights</span>.
+                I started coding out of curiosity and quickly became obsessed with
+                one question: how much of a business can be automated without losing
+                the human touch that makes it work.
               </p>
             </Reveal>
             <Reveal direction="right" delay={0.1}>
               <p className="text-base leading-relaxed text-[#94A3B8] sm:text-lg">
-                Today I build AI agents, automations, and premium software for
-                founders and companies who want to move faster than their
-                headcount allows — combining strategic thinking with
-                production-grade engineering, not just prototypes. AI is my
-                core expertise, but my skill set goes beyond automation. I
-                also work across{" "}
-                <span className="font-semibold text-white">full-stack development</span>,{" "}
-                <span className="font-semibold text-white">video editing</span>,{" "}
-                <span className="font-semibold text-white">graphic design</span>, and
-                other digital products and modern technologies — giving me
-                the ability to take an idea from concept to execution.
+                Today I build practical AI automations with{" "}
+                <span className="font-semibold text-white">n8n, Make, and Zapier</span>,
+                plus AI agents, chatbots, and modern websites and web apps. The work
+                is simple to describe and hard to do well: recover missed leads,
+                collect the right information, coordinate follow-up, and keep
+                operations moving without adding more busywork.
               </p>
             </Reveal>
 
-            <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-3">
               {[
                 {
                   icon: Target,
                   title: "Mission",
-                  text: "Save companies time and generate more revenue through AI systems.",
+                  text: "Save businesses time by automating leads, follow-up, and operations.",
                 },
                 {
                   icon: Rocket,
                   title: "Founder Journey",
-                  text: "Building Franchiseee.com end-to-end, from product to automation.",
+                  text: "Building Franchiseee.com in public, with the platform still in progress.",
                 },
                 {
                   icon: GraduationCap,
                   title: "Self-Taught",
-                  text: "Learned full-stack engineering and AI systems through relentless building.",
+                  text: "Learned full-stack engineering and AI systems by shipping real products.",
                 },
               ].map((item, i) => (
                 <Reveal key={item.title} delay={0.1 + i * 0.05}>
@@ -108,21 +104,20 @@ export function About() {
             </div>
           </div>
 
-          {/* Quick facts / founder card */}
           <Reveal direction="left">
             <div className="glass-strong relative overflow-hidden rounded-3xl p-8 sm:p-9">
               <div className="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#4F8CFF]/20 blur-3xl" />
               <div className="absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[#7A5CFF]/15 blur-3xl" />
 
               <p className="font-display relative text-2xl font-medium leading-snug text-white sm:text-3xl">
-                &ldquo;I don&apos;t just build software — I build systems that
-                run businesses while their owners sleep.&rdquo;
+                &ldquo;I build systems that recover leads, automate follow-up, and
+                keep a business moving after the first conversation.&rdquo;
               </p>
               <p className="relative mt-4 text-sm font-semibold text-[#4F8CFF]">
-                — Hesham Jamil
+                — {identity.name}
               </p>
 
-              <div className="relative mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+              <div className="relative mt-6 grid grid-cols-2 gap-3">
                 {facts.map((f) => (
                   <div
                     key={f.label}
@@ -145,7 +140,7 @@ export function About() {
                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#4F8CFF]">
                   What I Build
                 </p>
-                <div className="mt-4 grid grid-cols-2 gap-3">
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {expertise.map((item) => (
                     <div
                       key={item.title}

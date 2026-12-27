@@ -16,24 +16,25 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://heshamjamil.com"),
-  title: "Hesham Jamil — AI Automation Engineer & Full Stack Developer",
+  title: "Hesham Jamil — AI Automation Engineer & Full-Stack Developer",
   description:
-    "Hesham Jamil is an AI Automation Engineer, Full Stack Developer and Founder of Franchiseee.com, building AI agents, automations and premium web products that save companies time and generate revenue.",
+    "Hesham Jamil, also known as Hesham Jamil FranchiseWala, is an AI Automation Engineer, Full-Stack Developer, Founder of Franchiseee.com, and Host of Franchise Insights. He builds practical AI automations, agents, chatbots, and modern web products that save businesses time.",
   keywords: [
     "Hesham Jamil",
+    "Hesham Jamil FranchiseWala",
     "AI Automation Engineer",
-    "Full Stack Developer",
+    "Full-Stack Developer",
     "AI Agents",
     "n8n Automation",
-    "SaaS Developer",
     "Franchiseee.com",
+    "Franchise Insights",
     "Pakistan Developer",
   ],
   authors: [{ name: "Hesham Jamil" }],
   openGraph: {
-    title: "Hesham Jamil — AI Automation Engineer & Full Stack Developer",
+    title: "Hesham Jamil — AI Automation Engineer & Full-Stack Developer",
     description:
-      "AI Automations, Premium Websites, AI Agents and Business Systems that save companies time and generate more revenue.",
+      "Practical AI automations, agents, chatbots, and web products that save businesses time. Founder of Franchiseee.com and Host of Franchise Insights.",
     url: "https://heshamjamil.com",
     siteName: "Hesham Jamil",
     images: ["/images/hesham.png"],
@@ -42,9 +43,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hesham Jamil — AI Automation Engineer & Full Stack Developer",
+    title: "Hesham Jamil — AI Automation Engineer & Full-Stack Developer",
     description:
-      "AI Automations, Premium Websites, AI Agents and Business Systems that save companies time and generate more revenue.",
+      "Practical AI automations, agents, chatbots, and web products that save businesses time. Founder of Franchiseee.com and Host of Franchise Insights.",
     images: ["/images/hesham.png"],
   },
   robots: { index: true, follow: true },

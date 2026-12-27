@@ -10,29 +10,65 @@ import {
   Plug,
 } from "lucide-react";
 
+export const identity = {
+  name: "Hesham Jamil",
+  alias: "Hesham Jamil FranchiseWala",
+  role: "AI Automation Engineer & Full-Stack Developer",
+  founderOf: "Franchiseee.com",
+  hostOf: "Franchise Insights",
+  location: "Abbottabad / Islamabad, Pakistan",
+  locationShort: "Pakistan",
+  email: "heshamjamil374@gmail.com",
+  phone: "03709028393",
+};
+
+export const links = {
+  email: "mailto:heshamjamil374@gmail.com",
+  calendly: "https://calendly.com/heshamjamil374/30min",
+  linkedin: "https://www.linkedin.com/in/hesham-jamil-franchisewala-a31630345/",
+  youtube: "https://youtube.com/@heshamjamil-d3t",
+  facebook: "https://www.facebook.com/share/1Ny7yf8KSX/?mibextid=wwXIfr",
+  instagram: "https://www.instagram.com/heshamjamilfranchisewala/",
+};
+
 export const nav = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
   { label: "Projects", href: "#projects" },
-  { label: "Experience", href: "#experience" },
+  { label: "Insights", href: "#insights" },
   { label: "Skills", href: "#skills" },
-  { label: "Testimonials", href: "#testimonials" },
   { label: "Contact", href: "#contact" },
 ];
 
 export const typewriterRoles = [
-  "Automation Expert",
-  "AI Agent Developer",
   "AI Automation Engineer",
-  "Full Stack Developer",
+  "Full-Stack Developer",
+  "Founder of Franchiseee.com",
+  "Host of Franchise Insights",
 ];
 
 export const stats = [
-  { label: "Projects Delivered", value: 40, suffix: "+" },
-  { label: "Automations Built", value: 120, suffix: "+" },
-  { label: "Happy Clients", value: 25, suffix: "+" },
-  { label: "Years Building", value: 4, suffix: "+" },
+  {
+    label: "Countries",
+    value: "20+",
+    detail: "International reach and network",
+  },
+  {
+    label: "Real Products & Systems",
+    value: "7+",
+    detail: "Live builds and active products",
+  },
+  {
+    label: "Global Franchise Interviews",
+    value: "14+",
+    detail: "Franchise Insights conversations",
+  },
+  {
+    label: "Core Practice",
+    value: "AI · Automation · Full-Stack",
+    detail: "What I design and ship",
+  },
 ];
 
 export const services = [
@@ -88,102 +124,131 @@ export type Project = {
   category: string;
   description: string;
   tags: string[];
-  demo: string;
-  demoNote?: string;
+  href?: string;
+  ctaLabel?: string;
+  secondaryHref?: string;
+  secondaryCtaLabel?: string;
+  status: "live" | "in-progress";
+  featured?: boolean;
 };
 
 export const projects: Project[] = [
   {
-    title: "Franchiseee.com Platform",
-    category: "SaaS",
+    title: "Callback Pro – AI Automation Solution",
+    category: "AI Automation",
     description:
-      "A full-stack franchise platform connecting franchise buyers with business opportunities, supported by automation, lead management and administrative tooling.",
-    tags: ["Next.js", "TypeScript", "Supabase", "AI Automation"],
-    demo: "https://franchiseee.com/",
+      "An AI-powered customer follow-up and callback management solution designed for service businesses. It focuses on missed-call recovery, lead information collection, follow-up coordination, and manager notifications.",
+    tags: ["AI Automation", "Missed-Call Recovery", "Lead Capture", "Follow-up"],
+    href: "https://callbackpro-demo.vercel.app/",
+    ctaLabel: "Open Live Demo",
+    secondaryHref: "https://lnkd.in/p/eDxu99TV",
+    secondaryCtaLabel: "Video Demo",
+    status: "live",
+    featured: true,
   },
   {
-    title: "Kakayzai.com",
-    category: "Digital Product",
+    title: "AgentH – AI Employee Platform",
+    category: "AI Platforms",
     description:
-      "A digital product and laptop company focused on making affordable technology more accessible through modern products and digital experiences.",
-    tags: ["E-commerce", "Next.js", "Digital Product"],
-    demo: "https://kakayzai.com/",
+      "An AI employee platform designed to handle different business tasks through AI agents, including email management, communication, web research, document creation, social media tasks, and workflow execution.",
+    tags: ["AI Agents", "Email", "Web Research", "Workflows"],
+    href: "https://agenth.net/",
+    ctaLabel: "Visit Website",
+    status: "live",
+    featured: true,
   },
   {
-    title: "AI Agent / Auto-Reply System",
-    category: "AI Agents",
+    title: "AgentR – AI Software Builder",
+    category: "AI Platforms",
     description:
-      "An AI-powered agent and automated reply system designed to handle conversations, respond to users and automate repetitive communication workflows.",
-    tags: ["AI Agent", "Auto-Reply", "Automation"],
-    demo: "http://moon.rehanschool.us/agent/",
-    demoNote: "Demo Note · API integration required for live chat",
+      "An AI-powered platform that allows users to describe their software ideas through a single prompt and generate software, websites, and applications.",
+    tags: ["AI Builder", "Prompt to Product", "Websites", "Apps"],
+    href: "https://agentr.net/",
+    ctaLabel: "Visit Website",
+    status: "live",
   },
   {
-    title: "AI Sales Voice Agent",
-    category: "AI Agents",
+    title: "P2PI – Offline Communication Platform",
+    category: "Communication",
     description:
-      "An AI voice agent that handles inbound sales calls, qualifies leads, and books meetings directly into the client's calendar.",
-    tags: ["OpenAI", "Voice AI", "n8n", "CRM Automation"],
-    demo: "#",
+      "A peer-to-peer communication project developed in collaboration with a classmate. It focuses on enabling communication between nearby compatible devices without traditional internet connectivity, using device-to-device connections and relay capabilities.",
+    tags: ["Peer-to-Peer", "Offline", "Device-to-Device", "Relay"],
+    href: "https://p2pi.net/",
+    ctaLabel: "Visit Website",
+    status: "live",
   },
   {
-    title: "WhatsApp Support Bot",
-    category: "Automation",
+    title: "Mrs. Zoya – AI Language Learning Platform",
+    category: "Education",
     description:
-      "An automated WhatsApp support system that resolves common queries instantly and escalates complex ones to a human.",
-    tags: ["WhatsApp API", "n8n", "Claude API"],
-    demo: "#",
+      "An AI-powered language learning platform that helps users learn different languages through interactive voice conversations, speaking practice, pronunciation assistance, and learning progress features.",
+    tags: ["Voice AI", "Language Learning", "Speaking Practice", "Progress"],
+    href: "https://mrszoya.com/",
+    ctaLabel: "Visit Website",
+    status: "live",
   },
   {
-    title: "Client Analytics Dashboard",
-    category: "Dashboards",
+    title: "Franchiseee.com – Franchise Platform",
+    category: "In Progress",
     description:
-      "A real-time custom dashboard aggregating multi-source business data for a growing e-commerce brand.",
-    tags: ["React", "PostgreSQL", "REST APIs"],
-    demo: "#",
+      "A platform designed to connect franchise brands, franchise opportunities, and entrepreneurs. Currently in active development and not officially launched yet.",
+    tags: ["Franchise", "Marketplace", "In Development"],
+    status: "in-progress",
   },
   {
-    title: "CRM Lead Automation Engine",
-    category: "Automation",
+    title: "Moonventa.com – AI Automation & Digital Agency",
+    category: "In Progress",
     description:
-      "A background automation engine that enriches, scores, and routes inbound leads across a sales CRM in real time.",
-    tags: ["Make.com", "Zapier", "APIs"],
-    demo: "#",
-  },
-  {
-    title: "Premium Agency Website",
-    category: "Web Development",
-    description:
-      "A high-conversion marketing website with premium motion design, built for a boutique consulting agency.",
-    tags: ["Next.js", "Tailwind CSS", "Framer Motion"],
-    demo: "#",
+      "An AI automation and digital solutions agency website currently in active development and not officially launched yet.",
+    tags: ["Agency", "AI Automation", "Digital Solutions"],
+    status: "in-progress",
   },
 ];
 
 export const projectFilters = [
   "All",
-  "SaaS",
-  "Digital Product",
-  "AI Agents",
-  "Automation",
-  "Dashboards",
-  "Web Development",
+  "AI Automation",
+  "AI Platforms",
+  "Communication",
+  "Education",
+  "In Progress",
 ];
+
+export const franchiseInsights = {
+  eyebrow: "Franchise Insights",
+  title: "Conversations with franchise leaders from around the world.",
+  description:
+    "Franchise Insights is my international online interview series. I sit down with franchise founders, executives, consultants, and business leaders to unpack how franchise brands grow, operate, and expand.",
+  platforms: ["YouTube", "LinkedIn", "Facebook", "TikTok"],
+  highlights: [
+    {
+      title: "Founders & operators",
+      text: "Interviews with people building and scaling franchise systems.",
+    },
+    {
+      title: "Global conversations",
+      text: "A network that already spans 20+ countries and 14+ interviews.",
+    },
+    {
+      title: "Published widely",
+      text: "Episodes shared across YouTube, LinkedIn, Facebook, and TikTok.",
+    },
+  ],
+};
 
 export const primarySpecialization = {
   label: "Primary Specialization",
-  title: "AI Specialist",
+  title: "AI Automation Engineer",
   description:
-    "AI automation, intelligent agents, business workflows and production-ready AI systems.",
+    "Practical AI automations, agents, chatbots, and full-stack products that save businesses time and keep leads moving.",
   items: [
     "AI Automation",
     "AI Agents",
     "AI Chatbots",
-    "AI Voice Agents",
+    "n8n",
+    "Make",
+    "Zapier",
     "Prompt Engineering",
-    "OpenAI",
-    "Claude API",
-    "Agent Workflows",
     "API Integrations",
   ],
 };
@@ -196,7 +261,6 @@ export const skillCategories = [
       "AI Automation",
       "AI Agents",
       "AI Chatbots",
-      "AI Voice Agents",
       "OpenAI",
       "Claude API",
       "Prompt Engineering",
@@ -267,63 +331,59 @@ export const timeline = [
     year: "2021",
     title: "First Line of Code",
     description:
-      "Started learning web development out of pure curiosity, building small tools and websites for fun.",
+      "Started learning web development out of curiosity, building small tools and websites for fun.",
   },
   {
     year: "2022",
-    title: "Full Stack Foundations",
+    title: "Full-Stack Foundations",
     description:
-      "Went deep into React, Node.js and databases, shipping real projects and freelance work for early clients.",
+      "Went deep into React, Node.js and databases, shipping real projects and early freelance work.",
   },
   {
     year: "2023",
     title: "AI & Automation Focus",
     description:
-      "Started specializing in AI agents and automation, building chatbots, workflows and integrations for businesses.",
+      "Started specializing in AI agents and automation with n8n, Make, and Zapier for real business workflows.",
   },
   {
     year: "2024",
     title: "Founded Franchiseee.com",
     description:
-      "Launched Franchiseee.com, a platform built end-to-end with automated systems powering its operations.",
+      "Began building Franchiseee.com, a franchise platform that is still in active development and not yet launched.",
   },
   {
     year: "2025",
-    title: "Scaling Client Systems",
+    title: "Franchise Insights",
     description:
-      "Began building premium AI automations, voice agents and dashboards for clients across multiple industries.",
+      "Launched an international interview series with franchise founders, executives, consultants, and business leaders.",
   },
   {
     year: "2026",
-    title: "Building the Future",
+    title: "Building Real Products",
     description:
-      "Continuing to build AI-first products and business systems that save companies time and grow revenue.",
+      "Shipping AI automation systems, agent platforms, and web products while Moonventa.com and Franchiseee.com remain in progress.",
   },
 ];
 
-export const testimonials = [
+export const socialLinks = [
   {
-    name: "Ahmed Raza",
-    role: "Founder, Retail Brand",
-    quote:
-      "Hesham automated our entire lead follow-up process. What used to take our team hours now happens instantly, and our close rate went up noticeably.",
+    platform: "LinkedIn",
+    label: "Professional journey",
+    url: links.linkedin,
   },
   {
-    name: "Sarah Malik",
-    role: "Operations Lead, Consulting Firm",
-    quote:
-      "The AI voice agent he built handles our inbound calls better than we expected. Clients often don't realize it's automated until we tell them.",
+    platform: "YouTube",
+    label: "Franchise Insights & builds",
+    url: links.youtube,
   },
   {
-    name: "Daniyal Khan",
-    role: "CEO, E-commerce Startup",
-    quote:
-      "Working with Hesham felt like working with a senior engineer, not a junior. The dashboard he built gives us visibility we never had before.",
+    platform: "Instagram",
+    label: "Creative work and updates",
+    url: links.instagram,
   },
   {
-    name: "Fatima Noor",
-    role: "Marketing Director",
-    quote:
-      "Our WhatsApp automation now handles 70% of customer questions without any human involvement. It paid for itself within the first month.",
+    platform: "Facebook",
+    label: "Work, interviews, and updates",
+    url: links.facebook,
   },
 ];
