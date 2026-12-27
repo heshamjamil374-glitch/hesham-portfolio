@@ -88,12 +88,13 @@ function Stars({ count = 60 }: { count?: number }) {
 
 export function Background() {
   return (
-    <div className="fixed inset-0 -z-10 bg-[#040816]">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_55%_at_18%_20%,rgba(79,140,255,0.22),transparent_65%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_-5%,rgba(79,140,255,0.16),transparent_70%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_45%_at_85%_18%,rgba(122,92,255,0.16),transparent_70%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_45%_35%_at_10%_75%,rgba(0,200,255,0.09),transparent_70%)]" />
+    <div className="fixed inset-0 -z-10 bg-[#030712]">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_55%_at_18%_20%,rgba(79,140,255,0.2),transparent_65%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_-5%,rgba(79,140,255,0.14),transparent_70%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_45%_at_85%_18%,rgba(122,92,255,0.15),transparent_70%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_45%_35%_at_10%_75%,rgba(0,200,255,0.08),transparent_70%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_40%_30%_at_60%_85%,rgba(122,92,255,0.08),transparent_70%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_50%,transparent_40%,rgba(3,7,18,0.55)_100%)]" />
       <div
         className="absolute inset-0 opacity-[0.03]"
         style={{

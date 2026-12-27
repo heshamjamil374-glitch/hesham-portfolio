@@ -16,20 +16,27 @@ const socialIcons = {
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-white/[0.06]">
+    <footer className="relative border-t border-white/[0.08]">
       <div className="container-px mx-auto max-w-[87.5rem] py-16">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="flex flex-col items-start gap-4">
-            <a href="#home" className="font-display text-lg font-bold text-white">
+            <a href="#home" className="font-display text-2xl font-semibold tracking-tight text-white">
               Hesham<span className="text-gradient">.</span>
             </a>
-            <p className="max-w-md text-sm leading-relaxed text-[#94A3B8]">
+            <p className="max-w-md text-sm leading-relaxed text-[#9AA8BD]">
               {identity.role}
-              <span className="mt-1 block">
-                Founder of {identity.founderOf} · Host of {identity.hostOf}
-              </span>
+              <span className="mt-1 block">Founder of {identity.founderOf}</span>
+              <span className="mt-1 block">Host of {identity.hostOf}</span>
               <span className="mt-1 block">{identity.location} · Working globally</span>
             </p>
+            <div className="flex flex-col gap-2 text-sm">
+              <a href={links.email} className="text-white transition-colors hover:text-[#8FB4FF]">
+                {identity.email}
+              </a>
+              <a href={links.emailAlt} className="text-white transition-colors hover:text-[#8FB4FF]">
+                {identity.emailAlt}
+              </a>
+            </div>
             <div className="flex flex-wrap gap-3">
               <a
                 href={links.calendly}
@@ -51,7 +58,7 @@ export function Footer() {
           </div>
 
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
-            <nav className="flex flex-col gap-2 text-sm text-[#94A3B8]">
+            <nav className="flex flex-col gap-2 text-sm text-[#9AA8BD]">
               <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">
                 Explore
               </p>
@@ -73,7 +80,7 @@ export function Footer() {
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 text-sm text-[#94A3B8] transition-colors hover:text-white"
+                    className="flex items-center gap-3 text-sm text-[#9AA8BD] transition-colors hover:text-white"
                   >
                     <Icon size={15} />
                     {social.platform}

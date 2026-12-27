@@ -47,13 +47,12 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       viewport={{ once: true, amount: 0.18 }}
       transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-[1.6rem] border bg-white/[0.025] p-6 transition-all duration-300 hover:-translate-y-1 sm:p-7",
+        "surface-card group flex h-full flex-col rounded-[1.7rem] p-6 sm:p-7",
         featured
           ? "border-[#4F8CFF]/25 shadow-[0_24px_70px_-40px_rgba(79,140,255,0.55)] md:col-span-2 md:p-9"
-          : "border-white/10 hover:border-[#4F8CFF]/30 hover:shadow-[0_24px_60px_-32px_rgba(79,140,255,0.45)]"
+          : ""
       )}
     >
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#4F8CFF]/70 to-transparent opacity-70" />
       <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#4F8CFF]/10 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
 
       <div className="relative flex flex-wrap items-center justify-between gap-3">
@@ -79,7 +78,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
       <h3
         className={cn(
-          "font-display relative mt-5 font-semibold tracking-tight text-white",
+          "font-display relative mt-5 text-balance font-semibold tracking-tight text-white",
           featured ? "text-3xl sm:text-4xl" : "text-2xl"
         )}
       >
@@ -87,8 +86,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       </h3>
       <p
         className={cn(
-          "relative mt-3 flex-1 leading-relaxed text-[#94A3B8]",
-          featured ? "max-w-3xl text-base sm:text-lg" : "text-sm sm:text-[15px]"
+          "relative mt-3 flex-1 text-pretty leading-relaxed text-[#94A3B8]",
+          featured ? "max-w-4xl text-base sm:text-lg" : "text-sm sm:text-[15px]"
         )}
       >
         {project.description}
@@ -152,7 +151,7 @@ export function Projects() {
         <SectionHeading
           eyebrow="Selected Work"
           title="Real products and systems, built to be used."
-          description="Seven builds across AI automation, agent platforms, communication, education, and products still in active development."
+          description="Seven builds across automation, agent platforms, communication, education, and products still in development."
         />
 
         <div className="mb-10 flex flex-wrap items-center justify-center gap-2.5">
@@ -198,10 +197,10 @@ export function Projects() {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-2xl"
           >
-            <h3 className="font-display text-3xl font-semibold text-white sm:text-4xl">
+            <h3 className="font-display text-balance text-3xl font-semibold text-white sm:text-4xl">
               Follow the work as it ships
             </h3>
-            <p className="mt-4 text-base leading-relaxed text-[#94A3B8]">
+            <p className="mt-4 text-pretty text-base leading-relaxed text-[#94A3B8]">
               Product updates, Franchise Insights interviews, and behind-the-scenes
               builds are shared across these channels.
             </p>

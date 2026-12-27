@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #040816;
-  --foreground: #ffffff;
+  --background: #030712;
+  --foreground: #f8fafc;
   --color-primary: #4f8cff;
   --color-secondary: #7a5cff;
   --color-accent: #00c8ff;
-  --color-muted: #94a3b8;
+  --color-muted: #9aa8bd;
+  --color-line: rgba(255, 255, 255, 0.1);
 }
 
 @theme inline {
@@ -15,9 +16,9 @@
   --color-primary: #4f8cff;
   --color-secondary: #7a5cff;
   --color-accent: #00c8ff;
-  --color-muted: #94a3b8;
+  --color-muted: #9aa8bd;
   --font-sans: var(--font-inter);
-  --font-display: var(--font-sora);
+  --font-display: var(--font-fraunces);
 }
 
 * {
@@ -35,17 +36,13 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-feature-settings: "kern", "liga", "calt";
+  letter-spacing: 0.005em;
 }
 
 ::selection {
   background: rgba(79, 140, 255, 0.35);
   color: #ffffff;
 }
-
-/* ---------- Focus states ---------- */
-/* The custom cursor hides the native pointer, so a crisp keyboard focus
-   ring is the only visual affordance for interactive elements — required
-   for accessibility and consistent with the rest of the brand system. */
 
 :focus {
   outline: none;
@@ -66,8 +63,6 @@ textarea:focus-visible,
   outline-offset: 3px;
 }
 
-/* ---------- Reduced motion ---------- */
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -83,26 +78,39 @@ textarea:focus-visible,
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #040816;
+  background: #030712;
 }
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, #4f8cff, #7a5cff);
   border-radius: 8px;
 }
 
-/* ---------- Premium utilities ---------- */
-
 .font-display {
-  font-family: var(--font-sora);
+  font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+  font-optical-sizing: auto;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  text-wrap: balance;
+}
+
+p,
+li,
+dd,
+blockquote {
+  text-wrap: pretty;
 }
 
 .text-gradient {
   background-image: linear-gradient(
     120deg,
     #ffffff 0%,
-    #cfe0ff 30%,
-    #4f8cff 60%,
-    #7a5cff 100%
+    #d7e4ff 28%,
+    #8fb4ff 58%,
+    #b7a4ff 100%
   );
   background-clip: text;
   -webkit-background-clip: text;
@@ -111,38 +119,79 @@ textarea:focus-visible,
 
 .glass {
   background: linear-gradient(
-    160deg,
-    rgba(255, 255, 255, 0.06),
+    165deg,
+    rgba(255, 255, 255, 0.07),
     rgba(255, 255, 255, 0.02)
   );
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   box-shadow:
-    0 12px 40px rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    0 16px 48px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .glass-strong {
   background: linear-gradient(
-    160deg,
-    rgba(255, 255, 255, 0.09),
+    165deg,
+    rgba(255, 255, 255, 0.1),
     rgba(255, 255, 255, 0.03)
   );
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(28px);
   -webkit-backdrop-filter: blur(28px);
   box-shadow:
-    0 20px 60px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 24px 70px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.surface-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015)),
+    rgba(8, 14, 32, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.surface-card::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(143, 180, 255, 0.75),
+    transparent
+  );
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.surface-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(79, 140, 255, 0.32);
+  box-shadow:
+    0 28px 70px -28px rgba(79, 140, 255, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .nav-panel {
-  background: #070b18;
+  background: rgba(7, 11, 24, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow:
     0 20px 60px rgba(0, 0, 0, 0.4),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
 }
 
 .border-glow {
@@ -180,14 +229,21 @@ textarea:focus-visible,
 }
 
 .section-padding {
-  padding-top: clamp(5rem, 9vw, 8rem);
-  padding-bottom: clamp(5rem, 9vw, 8rem);
+  padding-top: clamp(5.25rem, 9vw, 8.25rem);
+  padding-bottom: clamp(5.25rem, 9vw, 8.25rem);
   scroll-margin-top: 7.5rem;
 }
 
 .container-px {
   padding-left: clamp(1.25rem, 4.5vw, 4.5rem);
   padding-right: clamp(1.25rem, 4.5vw, 4.5rem);
+}
+
+.label-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
 }
 
 @keyframes float-slow {
@@ -234,8 +290,6 @@ textarea:focus-visible,
   animation: twinkle 3.5s ease-in-out infinite;
 }
 
-/* ---------- Custom cursor ---------- */
-
 .has-custom-cursor {
   cursor: none;
 }
@@ -252,8 +306,6 @@ textarea:focus-visible,
     cursor: auto;
   }
 }
-
-/* ---------- Premium button shine sweep ---------- */
 
 .btn-shine {
   position: relative;
