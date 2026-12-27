@@ -21,7 +21,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden pt-32 pb-20 sm:pt-36 sm:pb-24"
+      className="relative flex min-h-screen items-center overflow-hidden pt-36 pb-24 sm:pt-40 sm:pb-28"
     >
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
         <div className="absolute left-[8%] top-[18%] h-[46%] w-[36%] rounded-full bg-[radial-gradient(circle,rgba(79,140,255,0.14),transparent_70%)] blur-[100px]" />
@@ -29,7 +29,7 @@ export function Hero() {
       </div>
 
       <div className="container-px mx-auto w-full max-w-[87.5rem]">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <motion.div
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -45,7 +45,7 @@ export function Hero() {
               initial="hidden"
               animate="visible"
               variants={fadeUp}
-              className="mb-6 inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#94A3B8]"
+              className="mb-8 inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#94A3B8]"
             >
               <Sparkles size={13} className="text-[#4F8CFF]" />
               Available for client work
@@ -56,10 +56,10 @@ export function Hero() {
               initial="hidden"
               animate="visible"
               variants={fadeUp}
-              className="font-display text-[2.6rem] font-bold leading-[1.04] tracking-[-0.03em] text-white sm:text-6xl lg:text-[4.35rem]"
+              className="font-display text-[2.6rem] font-bold leading-[1.12] tracking-[-0.03em] text-white sm:text-6xl lg:text-[4.35rem]"
             >
               {identity.name}
-              <span className="mt-3 block text-gradient text-[1.55rem] font-semibold leading-tight sm:text-3xl lg:text-[2.15rem]">
+              <span className="mt-5 block text-gradient text-[1.55rem] font-semibold leading-[1.35] sm:text-3xl lg:text-[2.15rem]">
                 AI systems that save businesses time.
               </span>
             </motion.h1>
@@ -69,7 +69,7 @@ export function Hero() {
               initial="hidden"
               animate="visible"
               variants={fadeUp}
-              className="mt-4 text-sm font-medium tracking-wide text-[#8FB4FF] sm:text-base"
+              className="mt-7 text-sm font-medium tracking-wide text-[#8FB4FF] sm:text-base"
             >
               Also known as {identity.alias}
             </motion.p>
@@ -79,7 +79,7 @@ export function Hero() {
               initial="hidden"
               animate="visible"
               variants={fadeUp}
-              className="mt-4 flex min-h-8 items-center"
+              className="mt-5 flex min-h-8 items-center"
             >
               <Typewriter
                 words={typewriterRoles}
@@ -92,10 +92,10 @@ export function Hero() {
               initial="hidden"
               animate="visible"
               variants={fadeUp}
-              className="mt-5 max-w-2xl text-base leading-relaxed text-[#94A3B8] sm:text-lg"
+              className="mt-7 max-w-2xl text-base leading-[1.75] text-[#94A3B8] sm:text-lg"
             >
-              I build practical AI automations with n8n, Make, and Zapier, plus AI
-              agents, chatbots, and modern websites that recover leads, automate
+              I build end-to-end business growth systems — AI automations, agents,
+              chatbots, websites, and video — that recover leads, automate
               follow-up, and take repetitive operations off your team.
             </motion.p>
 
@@ -104,7 +104,7 @@ export function Hero() {
               initial="hidden"
               animate="visible"
               variants={fadeUp}
-              className="mt-4 text-sm font-medium text-[#94A3B8] sm:text-base"
+              className="mt-6 text-sm font-medium leading-relaxed text-[#94A3B8] sm:text-base"
             >
               Founder of{" "}
               <span className="text-white">Franchiseee.com</span>
@@ -119,7 +119,7 @@ export function Hero() {
               initial="hidden"
               animate="visible"
               variants={fadeUp}
-              className="mt-9 flex flex-wrap items-center gap-3 sm:gap-4"
+              className="mt-11 flex flex-wrap items-center gap-3 sm:gap-4"
             >
               <MagneticButton href={links.calendly}>
                 <CalendarDays size={16} />
@@ -145,12 +145,12 @@ export function Hero() {
           initial="hidden"
           animate="visible"
           variants={fadeUp}
-          className="mt-14 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4"
+          className="mt-20 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5"
         >
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="border-glow glass rounded-2xl p-4 sm:p-5"
+              className="border-glow glass rounded-2xl p-5 sm:p-6"
             >
               <p
                 className={
@@ -161,8 +161,8 @@ export function Hero() {
               >
                 {stat.value}
               </p>
-              <p className="mt-2 text-sm font-semibold text-white/90">{stat.label}</p>
-              <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">{stat.detail}</p>
+              <p className="mt-2.5 text-sm font-semibold text-white/90">{stat.label}</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#94A3B8]">{stat.detail}</p>
             </div>
           ))}
         </motion.div>

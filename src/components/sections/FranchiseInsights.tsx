@@ -36,7 +36,7 @@ export function FranchiseInsights() {
                 </div>
               </div>
 
-              <p className="relative mt-6 max-w-2xl text-base leading-relaxed text-[#94A3B8] sm:text-lg">
+              <p className="relative mt-6 max-w-2xl text-base leading-[1.75] text-[#94A3B8] sm:text-lg">
                 I interview franchise founders, executives, consultants, and
                 business leaders from around the world. The series is published
                 across YouTube, LinkedIn, Facebook, and TikTok, and it is one of

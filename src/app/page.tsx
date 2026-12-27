@@ -10,6 +10,7 @@ import { Projects } from "@/components/sections/Projects";
 import { FranchiseInsights } from "@/components/sections/FranchiseInsights";
 import { Experience } from "@/components/sections/Experience";
 import { Skills } from "@/components/sections/Skills";
+import { Connect } from "@/components/sections/Connect";
 import { Contact } from "@/components/sections/Contact";
 
 export default function Home() {
@@ -27,6 +28,7 @@ export default function Home() {
         <FranchiseInsights />
         <Experience />
         <Skills />
+        <Connect />
         <Contact />
       </main>
       <Footer />

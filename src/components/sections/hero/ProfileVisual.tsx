@@ -107,7 +107,7 @@ export function ProfileVisual() {
               </svg>
             </span>
             <p className="truncate text-[11px] font-semibold text-white sm:text-xs">Pakistan</p>
-            <p className="truncate text-[9px] text-[#94A3B8] sm:text-[10px]">Abbottabad / Islamabad</p>
+            <p className="truncate text-[9px] text-[#94A3B8] sm:text-[10px]">{identity.locationShort}</p>
           </div>
 
           <div className="mx-1 w-px shrink-0 bg-white/10 sm:mx-2" />

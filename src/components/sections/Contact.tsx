@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, ArrowRight, CalendarDays } from "lucide-react";
+import { Mail, Phone, MapPin, ArrowRight, ArrowUpRight, CalendarDays } from "lucide-react";
 import {
   FacebookIcon,
   LinkedinIcon,
@@ -12,7 +12,7 @@ import {
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { MagneticButton } from "@/components/motion/MagneticButton";
-import { identity, links } from "@/data/content";
+import { identity, links, socialLinks as socialProfiles } from "@/data/content";
 import { cn } from "@/lib/utils";
 
 type FormState = {
@@ -62,28 +62,12 @@ const infoRows: {
   },
 ];
 
-const socialLinks = [
-  {
-    platform: "LinkedIn",
-    url: links.linkedin,
-    icon: LinkedinIcon,
-  },
-  {
-    platform: "YouTube",
-    url: links.youtube,
-    icon: YoutubeIcon,
-  },
-  {
-    platform: "Instagram",
-    url: links.instagram,
-    icon: InstagramIcon,
-  },
-  {
-    platform: "Facebook",
-    url: links.facebook,
-    icon: FacebookIcon,
-  },
-];
+const socialIcons = {
+  LinkedIn: LinkedinIcon,
+  YouTube: YoutubeIcon,
+  Instagram: InstagramIcon,
+  Facebook: FacebookIcon,
+};
 
 function validate(form: FormState): Errors {
   const errors: Errors = {};
@@ -230,25 +214,39 @@ export function Contact() {
               {/* Social */}
               <div className="relative border-t border-white/10 pt-6">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#94A3B8]">
-                  Find Me Online
+                  Inspect the work
                 </p>
-                <p className="mt-2 text-xs leading-relaxed text-[#94A3B8]">
-                  Most of my work, projects and digital experiments are
-                  shared across my social channels.
+                <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
+                  Open a channel to review Franchise Insights episodes, AI demos,
+                  and published updates before we talk.
                 </p>
-                <div className="mt-4 flex items-center gap-3">
-                  {socialLinks.map((s) => (
-                    <a
-                      key={s.platform}
-                      href={s.url}
-                      aria-label={s.platform}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-[#94A3B8] transition-all duration-300 hover:-translate-y-1 hover:border-[#4F8CFF]/40 hover:text-[#4F8CFF] hover:shadow-[0_0_16px_-4px_rgba(79,140,255,0.5)]"
-                    >
-                      <s.icon size={16} />
-                    </a>
-                  ))}
+                <div className="mt-5 grid grid-cols-1 gap-3">
+                  {socialProfiles.map((social) => {
+                    const Icon = socialIcons[social.platform as keyof typeof socialIcons];
+                    return (
+                      <a
+                        key={social.platform}
+                        href={social.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.02] px-4 py-3.5 transition-colors duration-300 hover:border-[#4F8CFF]/30"
+                      >
+                        <div className="flex min-w-0 items-center gap-3">
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.04] text-[#4F8CFF]">
+                            <Icon size={16} />
+                          </span>
+                          <div className="min-w-0">
+                            <p className="text-sm font-semibold text-white">{social.platform}</p>
+                            <p className="truncate text-xs text-[#94A3B8]">{social.label}</p>
+                          </div>
+                        </div>
+                        <ArrowUpRight
+                          size={15}
+                          className="shrink-0 text-[#94A3B8] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#4F8CFF]"
+                        />
+                      </a>
+                    );
+                  })}
                 </div>
               </div>
             </div>

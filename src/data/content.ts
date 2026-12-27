@@ -1,14 +1,4 @@
-import {
-  Bot,
-  MessageSquare,
-  Mic,
-  Workflow,
-  MessageCircle,
-  Globe,
-  Layers,
-  LayoutDashboard,
-  Plug,
-} from "lucide-react";
+import { Bot, Clapperboard, Globe, TrendingUp } from "lucide-react";
 
 export const identity = {
   name: "Hesham Jamil",
@@ -16,8 +6,8 @@ export const identity = {
   role: "AI Automation Engineer & Full-Stack Developer",
   founderOf: "Franchiseee.com",
   hostOf: "Franchise Insights",
-  location: "Abbottabad / Islamabad, Pakistan",
-  locationShort: "Pakistan",
+  location: "Islamabad, Pakistan",
+  locationShort: "Islamabad",
   email: "heshamjamil374@gmail.com",
   phone: "03709028393",
 };
@@ -38,13 +28,16 @@ export const nav = [
   { label: "Projects", href: "#projects" },
   { label: "Insights", href: "#insights" },
   { label: "Skills", href: "#skills" },
+  { label: "Connect", href: "#connect" },
   { label: "Contact", href: "#contact" },
 ];
 
 export const typewriterRoles = [
+  "Business Growth Systems",
   "AI Automation Engineer",
+  "AI Agents & Chatbots",
+  "AI Video & Editing",
   "Full-Stack Developer",
-  "Founder of Franchiseee.com",
   "Host of Franchise Insights",
 ];
 
@@ -66,56 +59,65 @@ export const stats = [
   },
   {
     label: "Core Practice",
-    value: "AI · Automation · Full-Stack",
-    detail: "What I design and ship",
+    value: "Growth · AI · Video",
+    detail: "Systems that help businesses grow",
+  },
+];
+
+export const aboutIntro =
+  "I'm Hesham Jamil, an AI Automation Engineer and Full-Stack Developer based in Islamabad, Pakistan, working with businesses globally. I build end-to-end growth and operations systems — automations, AI agents, websites, and video — that capture leads, save time, and help companies grow. I'm also the founder of Franchiseee.com and the host of Franchise Insights.";
+
+export const aboutPillars = [
+  {
+    title: "Business-First Automation",
+    text: "Lead capture, follow-up, and operations systems that save teams time and keep revenue moving.",
+  },
+  {
+    title: "Founder & Host of Franchise Insights",
+    text: "Conversations with franchise founders, executives, and operators from around the world.",
+  },
+  {
+    title: "Global Collaborations",
+    text: "Work, interviews, and partnerships spanning 20+ countries.",
+  },
+  {
+    title: "Based in Islamabad, Pakistan",
+    text: "Working globally with founders and companies that want practical systems, not prototypes.",
   },
 ];
 
 export const services = [
   {
+    icon: TrendingUp,
+    title: "Business Growth & Workflow Automation",
+    outcome: "Capture more leads, recover missed opportunities, and take repetitive work off the team.",
+    description:
+      "End-to-end systems that connect your tools, automate follow-up, and keep operations moving so the business can grow without adding busywork.",
+    items: ["Lead Capture", "Follow-up Automation", "CRM Workflows", "Operations Systems"],
+  },
+  {
     icon: Bot,
-    title: "AI Automation",
-    description: "Turn repetitive operations into autonomous workflows.",
-  },
-  {
-    icon: MessageSquare,
-    title: "AI Chatbots",
-    description: "Intelligent conversations that qualify leads and support customers.",
-  },
-  {
-    icon: Mic,
-    title: "AI Voice Agents",
-    description: "Always-on voice agents for calls, bookings and support.",
-  },
-  {
-    icon: Workflow,
-    title: "CRM Automation",
-    description: "Automated lead pipelines, follow-ups and customer workflows.",
-  },
-  {
-    icon: MessageCircle,
-    title: "WhatsApp Automation",
-    description: "Scalable WhatsApp workflows for support, sales and engagement.",
+    title: "AI Agents & Chatbots",
+    outcome: "Answer faster, qualify leads, and keep conversations moving around the clock.",
+    description:
+      "AI agents and chatbots that handle real business tasks — from customer questions and bookings to research, email, and multi-step workflows.",
+    items: ["AI Agents", "Chatbots", "Lead Qualification", "WhatsApp & Voice"],
   },
   {
     icon: Globe,
-    title: "Website Development",
-    description: "High-performance digital experiences built to convert.",
+    title: "High-Converting Websites & SaaS MVPs",
+    outcome: "A premium digital presence that turns visitors into conversations and customers.",
+    description:
+      "Modern websites and product MVPs built to look executive, load fast, and convert — from marketing sites to working software.",
+    items: ["Websites", "SaaS MVPs", "Dashboards", "Product Launches"],
   },
   {
-    icon: Layers,
-    title: "SaaS Development",
-    description: "Production-ready SaaS products built from architecture to launch.",
-  },
-  {
-    icon: LayoutDashboard,
-    title: "Custom Dashboards",
-    description: "Real-time business intelligence designed for faster decisions.",
-  },
-  {
-    icon: Plug,
-    title: "API Integrations",
-    description: "Connect the tools your business already depends on.",
+    icon: Clapperboard,
+    title: "AI Videos, Animations & Video Editing",
+    outcome: "Clear, polished video that explains the offer, builds trust, and supports growth.",
+    description:
+      "AI video production, promotional and explainer animations, short-form clips, and professional video editing for brands, interviews, and campaigns.",
+    items: ["AI Videos", "Animation Videos", "Explainer Clips", "Video Editing"],
   },
 ];
 
@@ -237,91 +239,82 @@ export const franchiseInsights = {
 };
 
 export const primarySpecialization = {
-  label: "Primary Specialization",
-  title: "AI Automation Engineer",
+  label: "Business Growth Partner",
+  title: "End-to-end systems that help companies grow",
   description:
-    "Practical AI automations, agents, chatbots, and full-stack products that save businesses time and keep leads moving.",
+    "I build more than websites, chatbots, and AI agents. I design business growth and operations solutions that capture leads, automate work, save time, and support revenue.",
   items: [
-    "AI Automation",
+    "Lead Capture",
+    "Workflow Automation",
     "AI Agents",
-    "AI Chatbots",
-    "n8n",
-    "Make",
-    "Zapier",
-    "Prompt Engineering",
-    "API Integrations",
+    "Chatbots",
+    "Websites",
+    "AI Videos",
+    "Animation",
+    "Video Editing",
   ],
 };
 
 export const skillCategories = [
   {
-    title: "AI Engineering",
-    description: "Building intelligent systems that can reason, interact and execute.",
+    icon: TrendingUp,
+    title: "Business Growth Solutions",
+    description:
+      "Systems that help companies capture leads, automate operations, save time, and grow revenue.",
+    items: [
+      "Lead Capture",
+      "Follow-up Systems",
+      "CRM Automation",
+      "Operations Workflows",
+      "Business Process Design",
+      "Growth Systems",
+    ],
+  },
+  {
+    icon: Bot,
+    title: "AI Automation, Agents & Chatbots",
+    description:
+      "Intelligent systems that qualify leads, answer customers, and execute multi-step business tasks.",
     items: [
       "AI Automation",
       "AI Agents",
       "AI Chatbots",
-      "OpenAI",
-      "Claude API",
+      "n8n",
+      "Make",
+      "Zapier",
       "Prompt Engineering",
-      "Agent Workflows",
+      "API Integrations",
     ],
   },
   {
-    title: "Full-Stack Engineering",
-    description: "Building production-ready products from interface to backend.",
+    icon: Globe,
+    title: "Full-Stack Websites & Products",
+    description:
+      "Production-ready websites, SaaS MVPs, and web apps built from interface to backend.",
     items: [
       "Next.js",
       "React",
       "TypeScript",
-      "JavaScript",
       "Node.js",
-      "PHP",
-      "MySQL",
       "PostgreSQL",
       "Supabase",
-      "Firebase",
       "REST APIs",
+      "SaaS MVPs",
     ],
   },
   {
-    title: "Automation & Systems",
-    description: "Connecting tools, data and operations into reliable systems.",
-    items: [
-      "n8n",
-      "Make.com",
-      "Zapier",
-      "CRM Automation",
-      "WhatsApp Automation",
-      "Webhooks",
-      "API Integrations",
-      "Business Workflows",
-    ],
-  },
-  {
-    title: "Graphic Design",
+    icon: Clapperboard,
+    title: "AI Videos, Animation & Editing",
     description:
-      "Creating polished visual systems and digital assets with strong brand direction.",
+      "AI video production, promotional and explainer animations, short-form clips, and professional editing.",
     items: [
-      "Graphic Design",
-      "Brand Design",
-      "Social Media Design",
-      "UI Visual Design",
-      "Marketing Creatives",
-      "Digital Assets",
-    ],
-  },
-  {
-    title: "Video & Digital Production",
-    description: "Turning ideas into polished visual and digital experiences.",
-    items: [
-      "Video Editing",
-      "Short-Form Content",
+      "AI Videos",
+      "Animation Videos",
+      "Explainer Animations",
       "Promotional Videos",
-      "Cinematic Editing",
-      "Social Media Content",
-      "Digital Product Design",
-      "UI/UX",
+      "Short-Form Clips",
+      "Video Editing",
+      "Interview Production",
     ],
   },
 ];
@@ -368,22 +361,31 @@ export const timeline = [
 export const socialLinks = [
   {
     platform: "LinkedIn",
-    label: "Professional journey",
+    label: "Professional journey, Franchise Insights, and client work",
     url: links.linkedin,
   },
   {
     platform: "YouTube",
-    label: "Franchise Insights & builds",
+    label: "Franchise Insights episodes and AI demos",
     url: links.youtube,
   },
   {
     platform: "Instagram",
-    label: "Creative work and updates",
+    label: "Videos, behind-the-scenes, and updates",
     url: links.instagram,
   },
   {
     platform: "Facebook",
-    label: "Work, interviews, and updates",
+    label: "Interviews, published work, and updates",
     url: links.facebook,
+  },
+];
+
+export const connectLinks = [
+  ...socialLinks,
+  {
+    platform: "Calendly",
+    label: "Book a 30-minute intro call",
+    url: links.calendly,
   },
 ];
