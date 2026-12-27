@@ -26,39 +26,16 @@ type Errors = Partial<Record<keyof FormState, string>>;
 
 const initialState: FormState = { name: "", email: "", subject: "", message: "" };
 
-const CONTACT_EMAIL = identity.email;
-const CONTACT_PHONE = identity.phone;
-
-const infoRows: {
-  icon: typeof Mail;
-  label: string;
-  value: string;
-  href?: string;
-  external?: boolean;
-}[] = [
+const emails = [
   {
-    icon: Mail,
-    label: "Email",
-    value: CONTACT_EMAIL,
+    label: "Primary email",
+    value: identity.email,
     href: links.email,
   },
   {
-    icon: CalendarDays,
-    label: "Book a call",
-    value: "30-minute intro call",
-    href: links.calendly,
-    external: true,
-  },
-  {
-    icon: Phone,
-    label: "Phone",
-    value: CONTACT_PHONE,
-    href: `tel:${CONTACT_PHONE}`,
-  },
-  {
-    icon: MapPin,
-    label: "Based In",
-    value: identity.location,
+    label: "Franchise & partnerships",
+    value: identity.emailAlt,
+    href: links.emailAlt,
   },
 ];
 
@@ -115,7 +92,7 @@ export function Contact() {
 
   const inputClass = (hasError?: string) =>
     cn(
-      "rounded-lg bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-[#5b6b85] outline-none ring-1 ring-white/10 transition-all focus:ring-2 focus:ring-[#4F8CFF]",
+      "rounded-xl bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-[#5b6b85] outline-none ring-1 ring-white/10 transition-all focus:ring-2 focus:ring-[#4F8CFF]",
       hasError && "ring-2 ring-red-400/60"
     );
 
@@ -124,15 +101,14 @@ export function Contact() {
       <div className="container-px mx-auto max-w-[87.5rem]">
         <SectionHeading
           eyebrow="Let's Build Something"
-          title="Book a call and let's automate the work that slows you down."
-          description="Tell me about your business, product, or follow-up process. I'll help identify where AI automation and software can save time and keep leads moving."
+          title="Let's solve the work that slows your team down."
+          description="Share the business problem, workflow, or product. I will map where automation, software, media, and research can help."
         />
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-          {/* Left — Let's Connect */}
-          <Reveal direction="right">
-            <div className="relative flex h-full flex-col gap-8 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-8 sm:p-9">
-              <div className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-[#4F8CFF]/10 blur-3xl" />
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.92fr_1.08fr]">
+          <Reveal direction="right" className="h-full">
+            <div className="glass-strong relative flex h-full flex-col gap-8 overflow-hidden rounded-[1.85rem] p-8 sm:p-10">
+              <div className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-[#4F8CFF]/12 blur-3xl" />
 
               <div className="relative">
                 <div className="mb-3 flex items-center gap-2">
@@ -141,15 +117,14 @@ export function Contact() {
                     Let&apos;s Connect
                   </span>
                 </div>
-                <h3 className="font-display text-2xl font-semibold leading-tight text-white sm:text-3xl">
-                  Have an idea?
-                  <br />
-                  Let&apos;s turn it into something real.
+                <h3 className="font-display text-balance text-3xl font-semibold leading-tight tracking-tight text-white sm:text-[2.15rem]">
+                  Have a business problem?
+                  <span className="mt-1 block">Let&apos;s build the working system.</span>
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
-                  Whether you need missed-call recovery, lead follow-up, an AI
-                  agent, or a modern website, I&apos;m open to ambitious work
-                  that saves a team real time.
+                <p className="mt-4 text-pretty text-sm leading-relaxed text-[#9AA8BD] sm:text-base">
+                  Whether you need missed-call recovery, a custom workflow, a
+                  website, graphics and video, or competitor research, I&apos;m
+                  open to ambitious work that saves a team real time.
                 </p>
                 <div className="mt-6">
                   <MagneticButton href={links.calendly}>
@@ -160,42 +135,74 @@ export function Contact() {
                 </div>
               </div>
 
-              {/* Contact details */}
-              <div className="relative flex flex-col gap-5 border-t border-white/10 pt-6">
-                {infoRows.map((row) => {
-                  const content = (
-                    <div className="flex items-center gap-4">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#4F8CFF]/15 text-[#4F8CFF]">
-                        <row.icon size={16} />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#94A3B8]">
-                          {row.label}
-                        </p>
-                        <p className="truncate text-sm font-semibold text-white">
-                          {row.value}
-                        </p>
-                      </div>
+              <div className="relative space-y-3 border-t border-white/10 pt-6">
+                {emails.map((email) => (
+                  <a
+                    key={email.value}
+                    href={email.href}
+                    className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 transition-colors duration-300 hover:border-[#4F8CFF]/30"
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#4F8CFF]/15 text-[#4F8CFF]">
+                      <Mail size={16} />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#9AA8BD]">
+                        {email.label}
+                      </p>
+                      <p className="text-[13px] font-semibold leading-snug text-white sm:text-sm">
+                        {email.value.split("@")[0]}@<wbr />
+                        {email.value.split("@")[1]}
+                      </p>
                     </div>
-                  );
-                  return row.href ? (
-                    <a
-                      key={row.label}
-                      href={row.href}
-                      target={row.external ? "_blank" : undefined}
-                      rel={row.external ? "noopener noreferrer" : undefined}
-                      className="group transition-opacity duration-300 hover:opacity-80"
-                    >
-                      {content}
-                    </a>
-                  ) : (
-                    <div key={row.label}>{content}</div>
-                  );
-                })}
+                  </a>
+                ))}
+
+                <a
+                  href={links.calendly}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 transition-colors duration-300 hover:border-[#4F8CFF]/30"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#4F8CFF]/15 text-[#4F8CFF]">
+                    <CalendarDays size={16} />
+                  </span>
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#9AA8BD]">
+                      Book a call
+                    </p>
+                    <p className="text-sm font-semibold text-white">30-minute intro call</p>
+                  </div>
+                </a>
+
+                <a
+                  href={`tel:${identity.phone}`}
+                  className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 transition-colors duration-300 hover:border-[#4F8CFF]/30"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#4F8CFF]/15 text-[#4F8CFF]">
+                    <Phone size={16} />
+                  </span>
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#9AA8BD]">
+                      Phone
+                    </p>
+                    <p className="text-sm font-semibold text-white">{identity.phone}</p>
+                  </div>
+                </a>
+
+                <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#4F8CFF]/15 text-[#4F8CFF]">
+                    <MapPin size={16} />
+                  </span>
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#9AA8BD]">
+                      Based In
+                    </p>
+                    <p className="text-sm font-semibold text-white">{identity.location}</p>
+                  </div>
+                </div>
               </div>
 
-              {/* Availability */}
-              <div className="relative rounded-xl border border-white/10 bg-white/[0.02] px-5 py-4">
+              <div className="relative rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4">
                 <div className="flex items-center gap-2">
                   <span className="relative flex h-2 w-2">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#00C8FF] opacity-60" />
@@ -205,18 +212,17 @@ export function Contact() {
                     Available For New Projects
                   </p>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-[#94A3B8]">
-                  Currently open to selected AI automation, software and
+                <p className="mt-2 text-xs leading-relaxed text-[#9AA8BD]">
+                  Currently open to selected AI automation, software, media, and
                   digital product opportunities.
                 </p>
               </div>
 
-              {/* Social */}
               <div className="relative border-t border-white/10 pt-6">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#94A3B8]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9AA8BD]">
                   Inspect the work
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
+                <p className="mt-2 text-sm leading-relaxed text-[#9AA8BD]">
                   Open a channel to review Franchise Insights episodes, AI demos,
                   and published updates before we talk.
                 </p>
@@ -229,7 +235,7 @@ export function Contact() {
                         href={social.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.02] px-4 py-3.5 transition-colors duration-300 hover:border-[#4F8CFF]/30"
+                        className="group flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 transition-colors duration-300 hover:border-[#4F8CFF]/30"
                       >
                         <div className="flex min-w-0 items-center gap-3">
                           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.04] text-[#4F8CFF]">
@@ -237,12 +243,12 @@ export function Contact() {
                           </span>
                           <div className="min-w-0">
                             <p className="text-sm font-semibold text-white">{social.platform}</p>
-                            <p className="truncate text-xs text-[#94A3B8]">{social.label}</p>
+                            <p className="truncate text-xs text-[#9AA8BD]">{social.label}</p>
                           </div>
                         </div>
                         <ArrowUpRight
                           size={15}
-                          className="shrink-0 text-[#94A3B8] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#4F8CFF]"
+                          className="shrink-0 text-[#9AA8BD] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#4F8CFF]"
                         />
                       </a>
                     );
@@ -252,9 +258,8 @@ export function Contact() {
             </div>
           </Reveal>
 
-          {/* Right — Form */}
-          <Reveal direction="left">
-            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-8 sm:p-9">
+          <Reveal direction="left" className="h-full">
+            <div className="glass-strong relative flex h-full flex-col overflow-hidden rounded-[1.85rem] p-8 sm:p-10">
               <div className="mb-6">
                 <div className="mb-2 flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#4F8CFF] shadow-[0_0_8px_#4F8CFF]" />
@@ -262,16 +267,19 @@ export function Contact() {
                     Start A Conversation
                   </span>
                 </div>
-                <p className="text-sm text-[#94A3B8]">
-                  Have a project in mind? Send the details and I&apos;ll get
-                  back to you.
+                <h3 className="font-display text-balance text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                  Send a message
+                </h3>
+                <p className="mt-2 text-pretty text-sm leading-relaxed text-[#9AA8BD]">
+                  Share the details and I&apos;ll get back to you. You can also
+                  write directly to either email address.
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
+              <form onSubmit={handleSubmit} className="flex flex-1 flex-col gap-5" noValidate>
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div className="flex flex-col gap-2">
-                    <label htmlFor="name" className="text-xs font-medium text-[#94A3B8]">
+                    <label htmlFor="name" className="text-xs font-medium text-[#9AA8BD]">
                       Name
                     </label>
                     <input
@@ -285,7 +293,7 @@ export function Contact() {
                     {errors.name && <span className="text-xs text-red-400">{errors.name}</span>}
                   </div>
                   <div className="flex flex-col gap-2">
-                    <label htmlFor="email" className="text-xs font-medium text-[#94A3B8]">
+                    <label htmlFor="email" className="text-xs font-medium text-[#9AA8BD]">
                       Email
                     </label>
                     <input
@@ -301,7 +309,7 @@ export function Contact() {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="subject" className="text-xs font-medium text-[#94A3B8]">
+                  <label htmlFor="subject" className="text-xs font-medium text-[#9AA8BD]">
                     Subject
                   </label>
                   <input
@@ -316,7 +324,7 @@ export function Contact() {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="message" className="text-xs font-medium text-[#94A3B8]">
+                  <label htmlFor="message" className="text-xs font-medium text-[#9AA8BD]">
                     Message
                   </label>
                   <textarea
@@ -332,7 +340,7 @@ export function Contact() {
                   )}
                 </div>
 
-                <div className="mt-2 flex items-center justify-between gap-4">
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-4">
                   <MagneticButton type="submit" className="group">
                     Send Message
                     <ArrowRight

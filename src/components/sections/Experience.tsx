@@ -11,40 +11,46 @@ export function Experience() {
       <div className="container-px mx-auto max-w-[87.5rem]">
         <SectionHeading
           eyebrow="My Journey"
-          title="From curiosity to shipping AI products and franchise conversations."
-          description="The path from first code to practical automations, real products, Franchiseee.com, and Franchise Insights."
+          title="From first code to products and global conversations."
+          description="From curiosity and automation to Rehan School, Franchiseee.com, and Franchise Insights."
         />
 
-        <div className="relative mx-auto max-w-3xl">
-          <div className="absolute left-[15px] top-2 bottom-2 w-px bg-gradient-to-b from-[#4F8CFF] via-[#7A5CFF]/50 to-transparent sm:left-1/2" />
+        <div className="relative mx-auto max-w-6xl">
+          <div className="absolute left-[17px] top-3 bottom-3 w-px bg-gradient-to-b from-[#8FB4FF] via-[#7A5CFF]/55 to-transparent sm:left-1/2" />
+          <div className="absolute left-[13px] top-3 hidden h-24 w-2 rounded-full bg-[#4F8CFF]/20 blur-md sm:left-1/2 sm:block sm:-translate-x-1/2" />
 
-          <div className="flex flex-col gap-10">
+          <div className="flex flex-col gap-8">
             {timeline.map((item, i) => {
               const isLeft = i % 2 === 0;
               return (
                 <div
                   key={item.year}
-                  className="relative flex flex-col gap-4 pl-10 sm:flex-row sm:pl-0"
+                  className="relative flex flex-col gap-4 pl-12 sm:flex-row sm:pl-0"
                 >
                   <div
                     className={
                       isLeft
-                        ? "sm:w-1/2 sm:pr-10 sm:text-right"
-                        : "sm:order-2 sm:w-1/2 sm:pl-10"
+                        ? "sm:w-1/2 sm:pr-12 sm:text-right"
+                        : "sm:order-2 sm:w-1/2 sm:pl-12"
                     }
                   >
                     <Reveal direction={isLeft ? "right" : "left"} delay={i * 0.05}>
-                      <div className="border-glow glass inline-block w-full rounded-[1.4rem] p-6 text-left">
-                        <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#4F8CFF]">
-                          {item.year}
-                        </span>
-                        <h3 className="font-display mt-1 text-lg font-semibold text-white">
+                      <article className="surface-card inline-block w-full rounded-[1.5rem] p-6 text-left sm:p-7">
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="rounded-full border border-[#4F8CFF]/25 bg-[#4F8CFF]/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8FB4FF]">
+                            {item.year}
+                          </span>
+                          <span className="font-mono text-[11px] tracking-[0.18em] text-[#4F8CFF]/60">
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
+                        </div>
+                        <h3 className="font-display mt-4 text-balance text-xl font-semibold tracking-tight text-white sm:text-2xl">
                           {item.title}
                         </h3>
-                        <p className="mt-1.5 text-sm leading-relaxed text-[#94A3B8]">
+                        <p className="mt-2 text-pretty text-sm leading-relaxed text-[#9AA8BD] sm:text-[15px]">
                           {item.description}
                         </p>
-                      </div>
+                      </article>
                     </Reveal>
                   </div>
 
@@ -53,7 +59,7 @@ export function Experience() {
                     whileInView={{ scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.05, type: "spring", stiffness: 200 }}
-                    className="absolute left-[9px] top-6 h-3.5 w-3.5 rounded-full border-2 border-[#040816] bg-gradient-to-r from-[#4F8CFF] to-[#00C8FF] shadow-[0_0_10px_rgba(79,140,255,0.7)] sm:left-1/2 sm:-translate-x-1/2"
+                    className="absolute left-[11px] top-7 h-3.5 w-3.5 rounded-full border-2 border-[#030712] bg-gradient-to-r from-[#4F8CFF] to-[#00C8FF] shadow-[0_0_14px_rgba(79,140,255,0.8)] sm:left-1/2 sm:-translate-x-1/2"
                   />
 
                   {!isLeft && <div className="hidden sm:order-1 sm:block sm:w-1/2" />}

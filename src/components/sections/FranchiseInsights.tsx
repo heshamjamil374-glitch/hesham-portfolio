@@ -4,6 +4,7 @@ import { ArrowRight, CalendarDays, Globe2, Mic2, Play } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { MagneticButton } from "@/components/motion/MagneticButton";
+import { FacebookIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
 import { franchiseInsights, links } from "@/data/content";
 
 export function FranchiseInsights() {
@@ -18,7 +19,7 @@ export function FranchiseInsights() {
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.15fr_0.85fr]">
           <Reveal>
-            <div className="glass-strong relative overflow-hidden rounded-3xl p-8 sm:p-10">
+            <div className="glass-strong relative overflow-hidden rounded-[1.85rem] p-8 sm:p-10">
               <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#7A5CFF]/20 blur-3xl" />
               <div className="absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-[#4F8CFF]/15 blur-3xl" />
 
@@ -28,20 +29,18 @@ export function FranchiseInsights() {
                 </span>
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8FB4FF]">
-                    International interview series
+                    Interview series
                   </p>
-                  <h3 className="font-display text-2xl font-semibold text-white">
+                  <h3 className="font-display text-2xl font-semibold text-white sm:text-3xl">
                     Franchise Insights
                   </h3>
                 </div>
               </div>
 
-              <p className="relative mt-6 max-w-2xl text-base leading-[1.75] text-[#94A3B8] sm:text-lg">
+              <p className="relative mt-6 max-w-3xl text-pretty text-base leading-[1.8] text-[#C5D0E0] sm:text-lg">
                 I interview franchise founders, executives, consultants, and
-                business leaders from around the world. The series is published
-                across YouTube, LinkedIn, Facebook, and TikTok, and it is one of
-                the clearest windows into how I think about business, growth, and
-                execution.
+                business leaders from around the world. Watch the conversations
+                on YouTube, then follow the same series on LinkedIn and Facebook.
               </p>
 
               <div className="relative mt-6 flex flex-wrap gap-2">
@@ -55,12 +54,20 @@ export function FranchiseInsights() {
                 ))}
               </div>
 
-              <div className="relative mt-8 flex flex-wrap gap-3">
-                <MagneticButton href={links.youtube}>
+              <div className="relative mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <MagneticButton href={links.youtube} className="w-full">
                   <Play size={16} />
                   Watch on YouTube
                 </MagneticButton>
-                <MagneticButton href={links.calendly} variant="secondary">
+                <MagneticButton href={links.linkedin} variant="secondary" className="w-full">
+                  <LinkedinIcon size={16} />
+                  LinkedIn
+                </MagneticButton>
+                <MagneticButton href={links.facebook} variant="secondary" className="w-full">
+                  <FacebookIcon size={16} />
+                  Facebook
+                </MagneticButton>
+                <MagneticButton href={links.calendly} variant="secondary" className="w-full">
                   <CalendarDays size={16} />
                   Book a call
                   <ArrowRight size={16} />
@@ -72,17 +79,17 @@ export function FranchiseInsights() {
           <div className="grid grid-cols-1 gap-4">
             {franchiseInsights.highlights.map((item, index) => (
               <Reveal key={item.title} delay={index * 0.06}>
-                <div className="border-glow glass h-full rounded-2xl p-6">
+                <div className="surface-card h-full rounded-[1.5rem] p-6">
                   <div className="mb-3 flex items-center gap-2 text-[#4F8CFF]">
                     <Globe2 size={16} />
                     <span className="font-mono text-xs tracking-[0.18em]">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
-                  <h3 className="font-display text-lg font-semibold text-white">
+                  <h3 className="font-display text-balance text-xl font-semibold text-white">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
+                  <p className="mt-2 text-pretty text-sm leading-relaxed text-[#9AA8BD]">
                     {item.text}
                   </p>
                 </div>

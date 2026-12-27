@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Sora, Inter } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import { identity, links } from "@/data/content";
 import "./globals.css";
 
-const sora = Sora({
-  variable: "--font-sora",
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
 const inter = Inter({
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://heshamjamil.com"),
   title: "Hesham Jamil — AI Automation Engineer & Full-Stack Developer",
   description:
-    "Hesham Jamil, also known as Hesham Jamil FranchiseWala, is an AI Automation Engineer, Full-Stack Developer, Founder of Franchiseee.com, and Host of Franchise Insights, based in Islamabad, Pakistan. He builds business growth systems, AI automations, agents, websites, and video that save companies time and help them grow.",
+    "Hesham Jamil, also known as Hesham Jamil FranchiseWala, is an AI Automation Engineer, Full-Stack Developer, Founder of Franchiseee.com, and Host of Franchise Insights, based in Islamabad, Pakistan. He builds business solutions, workflow automation, websites, graphics, animation, video, and research systems that help companies grow.",
   keywords: [
     "Hesham Jamil",
     "Hesham Jamil FranchiseWala",
@@ -29,6 +29,8 @@ export const metadata: Metadata = {
     "Business Growth Systems",
     "AI Videos",
     "Video Editing",
+    "Graphics",
+    "Business Research",
     "n8n Automation",
     "Franchiseee.com",
     "Franchise Insights",
@@ -38,7 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Hesham Jamil — AI Automation Engineer & Full-Stack Developer",
     description:
-      "Business growth systems, AI automations, agents, websites, and video from Islamabad, Pakistan. Founder of Franchiseee.com and Host of Franchise Insights.",
+      "Business solutions, AI automation, websites, graphics, video, and research from Islamabad, Pakistan. Founder of Franchiseee.com and Host of Franchise Insights.",
     url: "https://heshamjamil.com",
     siteName: "Hesham Jamil",
     images: ["/images/hesham.png"],
@@ -49,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Hesham Jamil — AI Automation Engineer & Full-Stack Developer",
     description:
-      "Business growth systems, AI automations, agents, websites, and video from Islamabad, Pakistan. Founder of Franchiseee.com and Host of Franchise Insights.",
+      "Business solutions, AI automation, websites, graphics, video, and research from Islamabad, Pakistan. Founder of Franchiseee.com and Host of Franchise Insights.",
     images: ["/images/hesham.png"],
   },
   robots: { index: true, follow: true },
@@ -64,7 +66,7 @@ const jsonLd = {
   description:
     "AI Automation Engineer and Full-Stack Developer building business growth systems, AI agents, websites, and video.",
   url: "https://heshamjamil.com",
-  email: identity.email,
+  email: [identity.email, identity.emailAlt],
   address: {
     "@type": "PostalAddress",
     addressLocality: "Islamabad",
@@ -77,9 +79,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${sora.variable} ${inter.variable} h-full antialiased scroll-smooth`}
+      className={`${fraunces.variable} ${inter.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-[#040816] text-white font-sans overflow-x-hidden">
+      <body className="min-h-full flex flex-col bg-[#030712] text-white font-sans overflow-x-hidden">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

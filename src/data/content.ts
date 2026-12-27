@@ -1,4 +1,11 @@
-import { Bot, Clapperboard, Globe, TrendingUp } from "lucide-react";
+import {
+  Bot,
+  Clapperboard,
+  Globe,
+  Search,
+  Target,
+  TrendingUp,
+} from "lucide-react";
 
 export const identity = {
   name: "Hesham Jamil",
@@ -9,11 +16,13 @@ export const identity = {
   location: "Islamabad, Pakistan",
   locationShort: "Islamabad",
   email: "heshamjamil374@gmail.com",
+  emailAlt: "heshamfranchiseee@gmail.com",
   phone: "03709028393",
 };
 
 export const links = {
   email: "mailto:heshamjamil374@gmail.com",
+  emailAlt: "mailto:heshamfranchiseee@gmail.com",
   calendly: "https://calendly.com/heshamjamil374/30min",
   linkedin: "https://www.linkedin.com/in/hesham-jamil-franchisewala-a31630345/",
   youtube: "https://youtube.com/@heshamjamil-d3t",
@@ -27,97 +36,116 @@ export const nav = [
   { label: "Services", href: "#services" },
   { label: "Projects", href: "#projects" },
   { label: "Insights", href: "#insights" },
+  { label: "Journey", href: "#experience" },
   { label: "Skills", href: "#skills" },
   { label: "Connect", href: "#connect" },
   { label: "Contact", href: "#contact" },
-];
-
-export const typewriterRoles = [
-  "Business Growth Systems",
-  "AI Automation Engineer",
-  "AI Agents & Chatbots",
-  "AI Video & Editing",
-  "Full-Stack Developer",
-  "Host of Franchise Insights",
 ];
 
 export const stats = [
   {
     label: "Countries",
     value: "20+",
-    detail: "International reach and network",
+    detail: "Founders, executives, and franchise leaders",
   },
   {
-    label: "Real Products & Systems",
+    label: "Live Products",
     value: "7+",
     detail: "Live builds and active products",
   },
   {
-    label: "Global Franchise Interviews",
+    label: "Franchise Interviews",
     value: "14+",
     detail: "Franchise Insights conversations",
   },
   {
     label: "Core Practice",
-    value: "Growth · AI · Video",
-    detail: "Systems that help businesses grow",
+    value: "Growth · AI · Media",
+    detail: "Systems, software, and creative execution",
   },
 ];
 
-export const aboutIntro =
-  "I'm Hesham Jamil, an AI Automation Engineer and Full-Stack Developer based in Islamabad, Pakistan, working with businesses globally. I build end-to-end growth and operations systems — automations, AI agents, websites, and video — that capture leads, save time, and help companies grow. I'm also the founder of Franchiseee.com and the host of Franchise Insights.";
+export const aboutStory = [
+  "I'm Hesham Jamil FranchiseWala — an AI Automation Engineer, Full\u2011Stack Developer, Founder of Franchiseee.com, and Host of Franchise Insights. I help businesses turn messy operations into systems that actually move work forward.",
+  "I'm based in Islamabad, Pakistan, and I work globally with founders, executives, and franchising leaders across 20+ countries. The conversations I host on Franchise Insights keep me close to how real companies grow, stall, and recover.",
+  "My work combines technical execution with business thinking and creative media. I build AI agents, workflow automation, websites, and chatbots, then support the same companies with graphics, animation, and video editing so the offer is clear and the operations stay reliable.",
+  "I have led marketing and franchising initiatives at Rehan School, and I build real-world products from concept to working systems. The goal is always practical: solve the operational problem, save the team time, and help the company grow faster.",
+];
+
+export const aboutFacts = [
+  { label: "Name", value: "Hesham Jamil FranchiseWala" },
+  { label: "Based in", value: "Islamabad, Pakistan" },
+  { label: "Working with", value: "Founders, executives, and franchise leaders" },
+  { label: "Reach", value: "20+ countries" },
+  { label: "Founder of", value: "Franchiseee.com" },
+  { label: "Host of", value: "Franchise Insights" },
+  { label: "Experience", value: "Marketing & franchising at Rehan School" },
+];
 
 export const aboutPillars = [
   {
-    title: "Business-First Automation",
-    text: "Lead capture, follow-up, and operations systems that save teams time and keep revenue moving.",
+    title: "Who I am",
+    text: "A founder-engineer who thinks in business outcomes first, then builds the software, automation, and media to match.",
   },
   {
-    title: "Founder & Host of Franchise Insights",
-    text: "Conversations with franchise founders, executives, and operators from around the world.",
+    title: "What I do",
+    text: "AI agents, workflow automation, websites, chatbots, graphics, animation, video editing, and competitor research.",
   },
   {
-    title: "Global Collaborations",
-    text: "Work, interviews, and partnerships spanning 20+ countries.",
+    title: "How I work",
+    text: "I diagnose the bottleneck, design a practical system, and ship something a team can actually use.",
   },
   {
-    title: "Based in Islamabad, Pakistan",
-    text: "Working globally with founders and companies that want practical systems, not prototypes.",
+    title: "How I help",
+    text: "I recover leads, remove repetitive work, clarify the offer, and give companies a cleaner path to growth.",
   },
 ];
 
 export const services = [
   {
-    icon: TrendingUp,
-    title: "Business Growth & Workflow Automation",
-    outcome: "Capture more leads, recover missed opportunities, and take repetitive work off the team.",
+    icon: Target,
+    title: "Business Solutions & Problem Solving",
+    outcome: "Diagnose the bottleneck, then build a system that solves the real operational problem.",
     description:
-      "End-to-end systems that connect your tools, automate follow-up, and keep operations moving so the business can grow without adding busywork.",
-    items: ["Lead Capture", "Follow-up Automation", "CRM Workflows", "Operations Systems"],
+      "I work with companies to find where time, leads, and revenue are leaking, then design tailored systems that fix those problems and support measurable growth.",
+    items: ["Problem Diagnosis", "Operations Design", "Growth Systems", "Execution Support"],
+    featured: true,
   },
   {
     icon: Bot,
-    title: "AI Agents & Chatbots",
-    outcome: "Answer faster, qualify leads, and keep conversations moving around the clock.",
+    title: "Workflow & AI Automation",
+    outcome: "Automate any workflow a business needs — from first inquiry to follow-up and reporting.",
     description:
-      "AI agents and chatbots that handle real business tasks — from customer questions and bookings to research, email, and multi-step workflows.",
-    items: ["AI Agents", "Chatbots", "Lead Qualification", "WhatsApp & Voice"],
+      "End-to-end automation with n8n, Make, Zapier, AI agents, chatbots, lead recovery, and CRM or email pipelines so the team spends less time on repetitive work.",
+    items: ["n8n", "Make", "Zapier", "AI Agents", "Chatbots", "Lead Recovery", "CRM & Email"],
+    featured: false,
   },
   {
     icon: Globe,
-    title: "High-Converting Websites & SaaS MVPs",
-    outcome: "A premium digital presence that turns visitors into conversations and customers.",
+    title: "Websites & Digital Products",
+    outcome: "A modern, high-converting site that turns visitors into customers.",
     description:
-      "Modern websites and product MVPs built to look executive, load fast, and convert — from marketing sites to working software.",
-    items: ["Websites", "SaaS MVPs", "Dashboards", "Product Launches"],
+      "Responsive business websites, landing pages, and SaaS MVPs built to look executive, load fast, and support the way a company actually sells and operates.",
+    items: ["Business Websites", "Landing Pages", "SaaS MVPs", "Dashboards"],
+    featured: false,
   },
   {
     icon: Clapperboard,
-    title: "AI Videos, Animations & Video Editing",
-    outcome: "Clear, polished video that explains the offer, builds trust, and supports growth.",
+    title: "Graphics, Animation Videos & Video Editing",
+    outcome: "Brand visuals and video that explain the offer, build trust, and keep attention.",
     description:
-      "AI video production, promotional and explainer animations, short-form clips, and professional video editing for brands, interviews, and campaigns.",
-    items: ["AI Videos", "Animation Videos", "Explainer Clips", "Video Editing"],
+      "Brand graphics, AI and explainer animation videos, and all types of video editing — short-form reels, podcast clips, and promotional videos.",
+    items: ["Brand Graphics", "AI Animation", "Explainer Videos", "Reels", "Podcast Clips", "Promo Edits"],
+    featured: false,
+  },
+  {
+    icon: Search,
+    title: "Business & Competitor Research",
+    outcome: "Clear market, competitor, and lead insights that support smarter decisions.",
+    description:
+      "Market research, competitor analysis, lead research, and structured insights so founders and operators can see the landscape before they invest time or budget.",
+    items: ["Market Research", "Competitor Analysis", "Lead Research", "Structured Insights"],
+    featured: false,
   },
 ];
 
@@ -198,7 +226,7 @@ export const projects: Project[] = [
     status: "in-progress",
   },
   {
-    title: "Moonventa.com – AI Automation & Digital Agency",
+    title: "Moonventa.com: AI Automation Agency",
     category: "In Progress",
     description:
       "An AI automation and digital solutions agency website currently in active development and not officially launched yet.",
@@ -218,9 +246,9 @@ export const projectFilters = [
 
 export const franchiseInsights = {
   eyebrow: "Franchise Insights",
-  title: "Conversations with franchise leaders from around the world.",
+  title: "Conversations with franchise leaders worldwide.",
   description:
-    "Franchise Insights is my international online interview series. I sit down with franchise founders, executives, consultants, and business leaders to unpack how franchise brands grow, operate, and expand.",
+    "An international interview series with franchise founders, executives, consultants, and business leaders on how brands grow, operate, and expand.",
   platforms: ["YouTube", "LinkedIn", "Facebook", "TikTok"],
   highlights: [
     {
@@ -242,37 +270,35 @@ export const primarySpecialization = {
   label: "Business Growth Partner",
   title: "End-to-end systems that help companies grow",
   description:
-    "I build more than websites, chatbots, and AI agents. I design business growth and operations solutions that capture leads, automate work, save time, and support revenue.",
+    "I combine business problem-solving, workflow automation, websites, creative media, and research so a company can diagnose the issue and ship the fix.",
   items: [
-    "Lead Capture",
+    "Business Solutions",
     "Workflow Automation",
     "AI Agents",
-    "Chatbots",
     "Websites",
-    "AI Videos",
-    "Animation",
-    "Video Editing",
+    "Graphics & Video",
+    "Competitor Research",
   ],
 };
 
 export const skillCategories = [
   {
     icon: TrendingUp,
-    title: "Business Growth Solutions",
+    title: "Business Solutions & Growth",
     description:
-      "Systems that help companies capture leads, automate operations, save time, and grow revenue.",
+      "Diagnosing operational bottlenecks and designing systems that solve real business problems.",
     items: [
+      "Problem Diagnosis",
       "Lead Capture",
       "Follow-up Systems",
       "CRM Automation",
       "Operations Workflows",
-      "Business Process Design",
       "Growth Systems",
     ],
   },
   {
     icon: Bot,
-    title: "AI Automation, Agents & Chatbots",
+    title: "Workflow & AI Automation",
     description:
       "Intelligent systems that qualify leads, answer customers, and execute multi-step business tasks.",
     items: [
@@ -288,9 +314,9 @@ export const skillCategories = [
   },
   {
     icon: Globe,
-    title: "Full-Stack Websites & Products",
+    title: "Websites & Digital Products",
     description:
-      "Production-ready websites, SaaS MVPs, and web apps built from interface to backend.",
+      "Production-ready websites, landing pages, SaaS MVPs, and web apps built from interface to backend.",
     items: [
       "Next.js",
       "React",
@@ -304,17 +330,30 @@ export const skillCategories = [
   },
   {
     icon: Clapperboard,
-    title: "AI Videos, Animation & Editing",
+    title: "Graphics, Animation & Video",
     description:
-      "AI video production, promotional and explainer animations, short-form clips, and professional editing.",
+      "Brand graphics, AI and explainer animations, short-form clips, podcast edits, and promotional video.",
     items: [
+      "Brand Graphics",
       "AI Videos",
       "Animation Videos",
       "Explainer Animations",
-      "Promotional Videos",
-      "Short-Form Clips",
+      "Short-Form Reels",
+      "Podcast Clips",
       "Video Editing",
-      "Interview Production",
+    ],
+  },
+  {
+    icon: Search,
+    title: "Business & Competitor Research",
+    description:
+      "Market research, competitor analysis, and lead research that turn scattered information into decisions.",
+    items: [
+      "Market Research",
+      "Competitor Analysis",
+      "Lead Research",
+      "Offer Positioning",
+      "Structured Insights",
     ],
   },
 ];
@@ -346,9 +385,9 @@ export const timeline = [
   },
   {
     year: "2025",
-    title: "Franchise Insights",
+    title: "Rehan School & Franchise Insights",
     description:
-      "Launched an international interview series with franchise founders, executives, consultants, and business leaders.",
+      "Led marketing and franchising initiatives at Rehan School, and launched Franchise Insights with founders, executives, and business leaders.",
   },
   {
     year: "2026",

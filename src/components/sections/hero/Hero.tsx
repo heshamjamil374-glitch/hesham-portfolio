@@ -1,11 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, CalendarDays, Mail, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarDays, Mail, MapPin } from "lucide-react";
 import { ProfileVisual } from "./ProfileVisual";
-import { Typewriter } from "@/components/ui/Typewriter";
 import { MagneticButton } from "@/components/motion/MagneticButton";
-import { identity, links, stats, typewriterRoles } from "@/data/content";
+import { identity, links, stats } from "@/data/content";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24, filter: "blur(8px)" },
@@ -39,16 +38,20 @@ export function Hero() {
             <ProfileVisual />
           </motion.div>
 
-          <div className="order-1 flex flex-col items-start lg:order-2">
+          <div className="order-1 flex max-w-3xl flex-col items-start lg:order-2">
             <motion.div
               custom={0}
               initial="hidden"
               animate="visible"
               variants={fadeUp}
-              className="mb-8 inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#94A3B8]"
+              className="mb-7 inline-flex flex-col items-start gap-1 rounded-2xl glass px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9AA8BD] sm:flex-row sm:items-center sm:gap-2 sm:rounded-full sm:py-1.5"
             >
-              <Sparkles size={13} className="text-[#4F8CFF]" />
-              Available for client work
+              <span className="inline-flex items-center gap-2">
+                <MapPin size={13} className="text-[#4F8CFF]" />
+                {identity.location}
+              </span>
+              <span className="hidden text-white/25 sm:inline">·</span>
+              <span>Available for client work</span>
             </motion.div>
 
             <motion.h1
@@ -56,12 +59,9 @@ export function Hero() {
               initial="hidden"
               animate="visible"
               variants={fadeUp}
-              className="font-display text-[2.6rem] font-bold leading-[1.12] tracking-[-0.03em] text-white sm:text-6xl lg:text-[4.35rem]"
+              className="font-display text-balance text-[2.35rem] font-semibold leading-[1.08] tracking-[-0.035em] text-white sm:text-5xl lg:text-[3.85rem]"
             >
-              {identity.name}
-              <span className="mt-5 block text-gradient text-[1.55rem] font-semibold leading-[1.35] sm:text-3xl lg:text-[2.15rem]">
-                AI systems that save businesses time.
-              </span>
+              {identity.alias}
             </motion.h1>
 
             <motion.p
@@ -69,57 +69,45 @@ export function Hero() {
               initial="hidden"
               animate="visible"
               variants={fadeUp}
-              className="mt-7 text-sm font-medium tracking-wide text-[#8FB4FF] sm:text-base"
+              className="font-display mt-5 text-balance text-[1.35rem] font-medium leading-[1.3] text-gradient sm:text-[1.7rem] lg:text-[1.95rem]"
             >
-              Also known as {identity.alias}
+              AI systems that save businesses time.
             </motion.p>
 
-            <motion.div
+            <motion.p
               custom={3}
               initial="hidden"
               animate="visible"
               variants={fadeUp}
-              className="mt-5 flex min-h-8 items-center"
+              className="mt-6 max-w-2xl text-pretty text-base leading-[1.75] text-[#C5D0E0] sm:text-lg"
             >
-              <Typewriter
-                words={typewriterRoles}
-                className="bg-gradient-to-r from-[#4F8CFF] to-[#7A5CFF] bg-clip-text text-base font-semibold leading-tight tracking-wide text-transparent sm:text-lg"
-              />
-            </motion.div>
+              I build growth systems — AI automation, agents, websites, graphics,
+              and video — that recover leads, remove repetitive work, and help
+              companies operate faster.
+            </motion.p>
 
-            <motion.p
+            <motion.div
               custom={4}
               initial="hidden"
               animate="visible"
               variants={fadeUp}
-              className="mt-7 max-w-2xl text-base leading-[1.75] text-[#94A3B8] sm:text-lg"
+              className="mt-5 flex flex-col gap-1 text-sm font-medium leading-relaxed text-[#9AA8BD] sm:text-base"
             >
-              I build end-to-end business growth systems — AI automations, agents,
-              chatbots, websites, and video — that recover leads, automate
-              follow-up, and take repetitive operations off your team.
-            </motion.p>
+              <p>{identity.role}</p>
+              <p>
+                Founder of <span className="text-white">Franchiseee.com</span>
+              </p>
+              <p>
+                Host of <span className="text-white">Franchise Insights</span>
+              </p>
+            </motion.div>
 
-            <motion.p
+            <motion.div
               custom={5}
               initial="hidden"
               animate="visible"
               variants={fadeUp}
-              className="mt-6 text-sm font-medium leading-relaxed text-[#94A3B8] sm:text-base"
-            >
-              Founder of{" "}
-              <span className="text-white">Franchiseee.com</span>
-              <span className="mx-2 text-[#4F8CFF]/50">·</span>
-              Host of <span className="text-white">Franchise Insights</span>
-              <span className="mx-2 text-[#4F8CFF]/50">·</span>
-              {identity.location}
-            </motion.p>
-
-            <motion.div
-              custom={6}
-              initial="hidden"
-              animate="visible"
-              variants={fadeUp}
-              className="mt-11 flex flex-wrap items-center gap-3 sm:gap-4"
+              className="mt-9 flex flex-wrap items-center gap-3 sm:gap-4"
             >
               <MagneticButton href={links.calendly}>
                 <CalendarDays size={16} />
@@ -132,7 +120,7 @@ export function Hero() {
               </MagneticButton>
               <a
                 href="#projects"
-                className="text-sm font-semibold text-[#94A3B8] transition-colors hover:text-white"
+                className="text-sm font-semibold text-[#9AA8BD] transition-colors hover:text-white"
               >
                 View real products →
               </a>
@@ -141,7 +129,7 @@ export function Hero() {
         </div>
 
         <motion.div
-          custom={7}
+          custom={6}
           initial="hidden"
           animate="visible"
           variants={fadeUp}
@@ -155,14 +143,14 @@ export function Hero() {
               <p
                 className={
                   stat.value.length > 8
-                    ? "font-display text-base font-bold leading-snug tracking-tight text-white sm:text-lg"
-                    : "font-display text-xl font-bold tracking-tight text-white sm:text-2xl"
+                    ? "font-display text-balance text-base font-semibold leading-snug tracking-tight text-white sm:text-lg"
+                    : "font-display text-xl font-semibold tracking-tight text-white sm:text-2xl"
                 }
               >
                 {stat.value}
               </p>
               <p className="mt-2.5 text-sm font-semibold text-white/90">{stat.label}</p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#94A3B8]">{stat.detail}</p>
+              <p className="mt-1.5 text-pretty text-xs leading-relaxed text-[#9AA8BD]">{stat.detail}</p>
             </div>
           ))}
         </motion.div>
