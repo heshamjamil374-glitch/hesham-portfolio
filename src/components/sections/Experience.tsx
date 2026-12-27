@@ -34,7 +34,7 @@ export function Experience() {
                     }
                   >
                     <Reveal direction={isLeft ? "right" : "left"} delay={i * 0.05}>
-                      <div className="border-glow glass inline-block w-full rounded-2xl p-5 text-left">
+                      <div className="border-glow glass inline-block w-full rounded-[1.4rem] p-6 text-left">
                         <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#4F8CFF]">
                           {item.year}
                         </span>

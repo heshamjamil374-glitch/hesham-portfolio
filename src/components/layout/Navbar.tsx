@@ -93,7 +93,7 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "group relative rounded-full px-4 py-2 text-sm font-medium transition-colors",
+                  "group relative rounded-full px-3 py-2 text-sm font-medium transition-colors",
                   active === item.href
                     ? "text-white"
                     : "text-[#94A3B8] hover:text-white"

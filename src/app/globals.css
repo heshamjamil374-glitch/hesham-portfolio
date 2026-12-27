@@ -180,8 +180,8 @@ textarea:focus-visible,
 }
 
 .section-padding {
-  padding-top: clamp(4.5rem, 8vw, 7.25rem);
-  padding-bottom: clamp(4.5rem, 8vw, 7.25rem);
+  padding-top: clamp(5rem, 9vw, 8rem);
+  padding-bottom: clamp(5rem, 9vw, 8rem);
   scroll-margin-top: 7.5rem;
 }
 
