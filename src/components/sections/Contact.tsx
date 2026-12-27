@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, ArrowRight } from "lucide-react";
+import { Mail, Phone, MapPin, ArrowRight, CalendarDays } from "lucide-react";
 import {
   FacebookIcon,
   LinkedinIcon,
@@ -12,6 +12,7 @@ import {
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { MagneticButton } from "@/components/motion/MagneticButton";
+import { identity, links } from "@/data/content";
 import { cn } from "@/lib/utils";
 
 type FormState = {
@@ -25,15 +26,28 @@ type Errors = Partial<Record<keyof FormState, string>>;
 
 const initialState: FormState = { name: "", email: "", subject: "", message: "" };
 
-const CONTACT_EMAIL = "heshamjamil374@gmail.com";
-const CONTACT_PHONE = "03709028393";
+const CONTACT_EMAIL = identity.email;
+const CONTACT_PHONE = identity.phone;
 
-const infoRows = [
+const infoRows: {
+  icon: typeof Mail;
+  label: string;
+  value: string;
+  href?: string;
+  external?: boolean;
+}[] = [
   {
     icon: Mail,
     label: "Email",
     value: CONTACT_EMAIL,
-    href: `mailto:${CONTACT_EMAIL}`,
+    href: links.email,
+  },
+  {
+    icon: CalendarDays,
+    label: "Book a call",
+    value: "30-minute intro call",
+    href: links.calendly,
+    external: true,
   },
   {
     icon: Phone,
@@ -44,31 +58,30 @@ const infoRows = [
   {
     icon: MapPin,
     label: "Based In",
-    value: "Islamabad, Pakistan",
-    href: undefined,
+    value: identity.location,
   },
 ];
 
 const socialLinks = [
   {
-    platform: "Facebook",
-    url: "https://www.facebook.com/share/1MhTipDeY2/",
-    icon: FacebookIcon,
-  },
-  {
     platform: "LinkedIn",
-    url: "https://www.linkedin.com/in/hesham-jamil-franchisewala-a31630345?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    url: links.linkedin,
     icon: LinkedinIcon,
   },
   {
+    platform: "YouTube",
+    url: links.youtube,
+    icon: YoutubeIcon,
+  },
+  {
     platform: "Instagram",
-    url: "https://www.instagram.com/heshamjamilfranchisewala?igsh=d3Y0cGtoZGIxeGY2",
+    url: links.instagram,
     icon: InstagramIcon,
   },
   {
-    platform: "YouTube",
-    url: "https://youtube.com/@heshamjamil-d3t?si=xi921uwXgzquAQoy",
-    icon: YoutubeIcon,
+    platform: "Facebook",
+    url: links.facebook,
+    icon: FacebookIcon,
   },
 ];
 
@@ -92,7 +105,7 @@ function buildMailto(form: FormState) {
   const body = encodeURIComponent(
     `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
   );
-  return `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+  return `${links.email}?subject=${subject}&body=${body}`;
 }
 
 export function Contact() {
@@ -127,8 +140,8 @@ export function Contact() {
       <div className="container-px mx-auto max-w-[87.5rem]">
         <SectionHeading
           eyebrow="Let's Build Something"
-          title="Let's build something that pays for itself."
-          description="Tell me about your business, product or automation idea — I'll help identify where technology can save time, improve operations and create measurable value."
+          title="Book a call and let's automate the work that slows you down."
+          description="Tell me about your business, product, or follow-up process. I'll help identify where AI automation and software can save time and keep leads moving."
         />
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.9fr_1.1fr]">
@@ -150,11 +163,17 @@ export function Contact() {
                   Let&apos;s turn it into something real.
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
-                  Whether you&apos;re looking to automate a business process,
-                  build an AI system, launch a digital product, or create
-                  something completely new — I&apos;m open to ambitious ideas
-                  and meaningful projects.
+                  Whether you need missed-call recovery, lead follow-up, an AI
+                  agent, or a modern website, I&apos;m open to ambitious work
+                  that saves a team real time.
                 </p>
+                <div className="mt-6">
+                  <MagneticButton href={links.calendly}>
+                    <CalendarDays size={16} />
+                    Book a 30-min call
+                    <ArrowRight size={16} />
+                  </MagneticButton>
+                </div>
               </div>
 
               {/* Contact details */}
@@ -179,6 +198,8 @@ export function Contact() {
                     <a
                       key={row.label}
                       href={row.href}
+                      target={row.external ? "_blank" : undefined}
+                      rel={row.external ? "noopener noreferrer" : undefined}
                       className="group transition-opacity duration-300 hover:opacity-80"
                     >
                       {content}

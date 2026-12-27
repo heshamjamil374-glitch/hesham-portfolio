@@ -137,6 +137,14 @@ textarea:focus-visible,
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
+.nav-panel {
+  background: #070b18;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
 .border-glow {
   position: relative;
 }
@@ -172,9 +180,9 @@ textarea:focus-visible,
 }
 
 .section-padding {
-  padding-top: clamp(4rem, 7vw, 6.5rem);
-  padding-bottom: clamp(4rem, 7vw, 6.5rem);
-  scroll-margin-top: 6rem;
+  padding-top: clamp(4.5rem, 8vw, 7.25rem);
+  padding-bottom: clamp(4.5rem, 8vw, 7.25rem);
+  scroll-margin-top: 7.5rem;
 }
 
 .container-px {

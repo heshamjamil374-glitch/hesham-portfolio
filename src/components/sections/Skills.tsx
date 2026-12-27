@@ -14,8 +14,8 @@ export function Skills() {
       <div className="container-px mx-auto max-w-[87.5rem]">
         <SectionHeading
           eyebrow="Capabilities"
-          title="An expertise stack built for real-world execution."
-          description="AI engineering, software development, automation and digital production — connected into one practical skill set."
+          title="A practical stack for automation, products, and delivery."
+          description="AI engineering, n8n, Make, Zapier, full-stack development, and digital production — connected into one working skill set."
         />
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-stretch">

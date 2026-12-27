@@ -11,8 +11,8 @@ export function Experience() {
       <div className="container-px mx-auto max-w-[87.5rem]">
         <SectionHeading
           eyebrow="My Journey"
-          title="From curiosity to a founder building AI-first systems."
-          description="Every year has compounded into deeper expertise — from writing my first lines of code to running automation systems for real businesses."
+          title="From curiosity to shipping AI products and franchise conversations."
+          description="The path from first code to practical automations, real products, Franchiseee.com, and Franchise Insights."
         />
 
         <div className="relative mx-auto max-w-3xl">
