@@ -77,7 +77,7 @@ export function TypewriterStrip() {
   }, [currentLine.length, phase, reducedMotion, visibleCount]);
 
   return (
-    <div className="typewriter-strip mt-6 w-full max-w-2xl">
+    <div className="typewriter-strip mt-6 w-full max-w-2xl self-stretch">
       <p className="sr-only">{heroTypeLines.join(". ")}.</p>
       <div
         className="typewriter-strip-inner flex min-h-[4.75rem] w-full items-center sm:min-h-[3.65rem]"

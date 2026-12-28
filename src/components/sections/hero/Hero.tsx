@@ -21,7 +21,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden pt-36 pb-24 sm:pt-40 sm:pb-28"
+      className="relative flex min-h-screen items-center overflow-hidden pt-36 pb-28 sm:pt-40 sm:pb-28"
     >
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
         <div className="absolute left-[8%] top-[18%] h-[46%] w-[36%] rounded-full bg-[radial-gradient(circle,rgba(91,134,255,0.18),transparent_70%)] blur-[100px]" />
@@ -87,6 +87,7 @@ export function Hero() {
               initial="hidden"
               animate="visible"
               variants={fadeUp}
+              className="w-full self-stretch"
             >
               <TypewriterStrip />
             </motion.div>
@@ -124,7 +125,7 @@ export function Hero() {
               initial="hidden"
               animate="visible"
               variants={fadeUp}
-              className="mt-9 flex flex-wrap items-center gap-3 sm:gap-4"
+              className="mt-9 flex flex-wrap items-center gap-3 pr-[4.75rem] sm:gap-4 sm:pr-0"
             >
               <MagneticButton href={links.calendly}>
                 <CalendarDays size={16} />
@@ -137,7 +138,7 @@ export function Hero() {
               </MagneticButton>
               <a
                 href="#projects"
-                className="text-sm font-semibold text-[#A7B5C9] transition-colors hover:text-white"
+                className="w-full text-sm font-semibold text-[#A7B5C9] transition-colors hover:text-white sm:w-auto"
               >
                 View real products →
               </a>

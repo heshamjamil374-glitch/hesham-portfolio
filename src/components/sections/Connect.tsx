@@ -22,7 +22,7 @@ const icons = {
 export function Connect() {
   return (
     <section id="connect" className="section-padding relative">
-      <div className="container-px mx-auto max-w-[87.5rem]">
+      <div className="container-px fab-safe mx-auto max-w-[87.5rem]">
         <SectionHeading
           eyebrow="Social & Proof"
           title="See the work and interviews behind this portfolio."

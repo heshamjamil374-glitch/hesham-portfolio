@@ -8,7 +8,7 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
-      className="whatsapp-fab group fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_rgba(37,211,102,0.42)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(37,211,102,0.55)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#25D366] sm:bottom-6 sm:right-6"
+      className="whatsapp-fab group fixed bottom-5 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_rgba(37,211,102,0.42)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(37,211,102,0.55)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#25D366] sm:bottom-6 sm:right-6"
     >
       <span className="whatsapp-fab-pulse" aria-hidden="true" />
       <WhatsAppIcon size={28} className="relative z-10" />

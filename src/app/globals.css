@@ -339,6 +339,7 @@ blockquote {
 
 .typewriter-strip-inner {
   gap: 0.75rem;
+  width: 100%;
   border-radius: 999px;
   padding: 0.7rem 1.05rem 0.7rem 0.9rem;
   background:
@@ -436,5 +437,11 @@ blockquote {
   .whatsapp-fab-pulse {
     animation: none;
     opacity: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .fab-safe {
+    padding-right: 4.75rem;
   }
 }

@@ -98,7 +98,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="section-padding relative">
-      <div className="container-px mx-auto max-w-[87.5rem]">
+      <div className="container-px fab-safe mx-auto max-w-[87.5rem]">
         <SectionHeading
           eyebrow="Let's Build Something"
           title="Let's solve the work that slows your team down."
