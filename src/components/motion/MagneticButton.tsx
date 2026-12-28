@@ -44,8 +44,8 @@ export function MagneticButton({
 
   const styles =
     variant === "primary"
-      ? "bg-gradient-to-r from-[#4F8CFF] to-[#7A5CFF] text-white shadow-[0_0_30px_rgba(79,140,255,0.35)] hover:shadow-[0_0_44px_rgba(79,140,255,0.6)]"
-      : "glass text-white hover:bg-white/[0.08] hover:shadow-[0_0_28px_rgba(122,92,255,0.3)]";
+      ? "bg-gradient-to-r from-[#4F78F5] via-[#5B86FF] to-[#6D63F2] text-white shadow-[0_0_32px_rgba(91,134,255,0.45)] hover:shadow-[0_0_48px_rgba(91,134,255,0.62)]"
+      : "glass text-white hover:bg-white/[0.08] hover:shadow-[0_0_28px_rgba(42,216,208,0.28)]";
 
   const sharedProps = {
     onMouseMove: handleMouseMove,

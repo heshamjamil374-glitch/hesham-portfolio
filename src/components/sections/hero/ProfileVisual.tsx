@@ -36,11 +36,11 @@ export function ProfileVisual() {
   return (
     <div className="relative mx-auto flex w-full max-w-[460px] items-center justify-center py-6 lg:mx-0 lg:max-w-[520px] lg:py-0 lg:pb-8">
       <div className="absolute inset-0 -z-10 flex items-center justify-center">
-        <div className="animate-pulse-glow h-[82%] w-[82%] rounded-full bg-[radial-gradient(circle,rgba(79,140,255,0.26),transparent_68%)] blur-[70px]" />
+        <div className="animate-pulse-glow h-[82%] w-[82%] rounded-full bg-[radial-gradient(circle,rgba(91,134,255,0.26),transparent_68%)] blur-[70px]" />
       </div>
       <div className="absolute inset-0 -z-10 flex items-center justify-center">
         <div
-          className="h-[62%] w-[62%] translate-x-6 translate-y-6 rounded-full bg-[radial-gradient(circle,rgba(122,92,255,0.2),transparent_68%)] blur-[80px]"
+          className="h-[62%] w-[62%] translate-x-6 translate-y-6 rounded-full bg-[radial-gradient(circle,rgba(124,109,255,0.2),transparent_68%)] blur-[80px]"
           style={{ animation: "pulse-glow 7s ease-in-out infinite", animationDelay: "1.5s" }}
         />
       </div>
@@ -59,7 +59,7 @@ export function ProfileVisual() {
       >
         <motion.div
           style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-          className="relative h-full w-full overflow-hidden rounded-full border border-white/15 bg-[#0a0f1f]/88 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.5),0_0_50px_-6px_rgba(79,140,255,0.18),0_0_90px_-20px_rgba(122,92,255,0.14)]"
+          className="relative h-full w-full overflow-hidden rounded-full border border-white/15 bg-[#0b1224]/88 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.5),0_0_50px_-6px_rgba(91,134,255,0.18),0_0_90px_-20px_rgba(124,109,255,0.14)]"
         >
           <Image
             src="/images/hesham.png"
@@ -81,20 +81,20 @@ export function ProfileVisual() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="glass-strong absolute -bottom-5 left-1/2 z-20 flex w-[94%] -translate-x-1/2 items-stretch rounded-2xl border border-white/10 px-2 py-4 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6),0_0_36px_-10px_rgba(79,140,255,0.16),0_0_28px_-8px_rgba(122,92,255,0.14)] sm:w-[90%] sm:px-3"
+          className="glass-strong absolute -bottom-5 left-1/2 z-20 flex w-[94%] -translate-x-1/2 items-stretch rounded-2xl border border-white/10 px-2 py-4 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6),0_0_36px_-10px_rgba(91,134,255,0.16),0_0_28px_-8px_rgba(124,109,255,0.14)] sm:w-[90%] sm:px-3"
         >
           <div className="flex flex-1 flex-col items-center gap-1.5 text-center">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#2A1F4D]/70 text-[#A78BFA]">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1C2450]/70 text-[#B4A8FF]">
               <Crown size={14} strokeWidth={2.25} />
             </span>
             <p className="truncate text-[11px] font-semibold text-white sm:text-xs">Founder</p>
-            <p className="truncate text-[9px] text-[#94A3B8] sm:text-[10px]">Franchiseee.com</p>
+            <p className="truncate text-[9px] text-[#A7B5C9] sm:text-[10px]">Franchiseee.com</p>
           </div>
 
           <div className="mx-1 w-px shrink-0 bg-white/10 sm:mx-2" />
 
           <div className="flex flex-1 flex-col items-center gap-1.5 text-center">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#2A1F4D]/70">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#1C2450]/70">
               <svg viewBox="0 0 24 16" className="h-4 w-6" aria-label="Pakistan flag" role="img">
                 <rect width="24" height="16" fill="#01411C" />
                 <rect width="6" height="16" fill="#FFFFFF" />
@@ -107,17 +107,17 @@ export function ProfileVisual() {
               </svg>
             </span>
             <p className="truncate text-[11px] font-semibold text-white sm:text-xs">Pakistan</p>
-            <p className="truncate text-[9px] text-[#94A3B8] sm:text-[10px]">{identity.locationShort}</p>
+            <p className="truncate text-[9px] text-[#A7B5C9] sm:text-[10px]">{identity.locationShort}</p>
           </div>
 
           <div className="mx-1 w-px shrink-0 bg-white/10 sm:mx-2" />
 
           <div className="flex flex-1 flex-col items-center gap-1.5 text-center">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#2A1F4D]/70 text-[#A78BFA]">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1C2450]/70 text-[#B4A8FF]">
               <Mic2 size={14} strokeWidth={2.25} />
             </span>
             <p className="truncate text-[11px] font-semibold text-white sm:text-xs">Host</p>
-            <p className="truncate text-[9px] text-[#94A3B8] sm:text-[10px]">{identity.hostOf}</p>
+            <p className="truncate text-[9px] text-[#A7B5C9] sm:text-[10px]">{identity.hostOf}</p>
           </div>
         </motion.div>
       </div>

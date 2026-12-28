@@ -22,7 +22,7 @@ const icons = {
 export function Connect() {
   return (
     <section id="connect" className="section-padding relative">
-      <div className="container-px mx-auto max-w-[87.5rem]">
+      <div className="container-px fab-safe mx-auto max-w-[87.5rem]">
         <SectionHeading
           eyebrow="Social & Proof"
           title="See the work and interviews behind this portfolio."
@@ -45,18 +45,18 @@ export function Connect() {
                 className="surface-card group flex h-full flex-col rounded-[1.6rem] p-6"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/[0.04] text-[#4F8CFF] transition-transform duration-300 group-hover:scale-110">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/[0.04] text-[#5B86FF] transition-transform duration-300 group-hover:scale-110">
                     <Icon size={20} />
                   </span>
                   <ArrowUpRight
                     size={16}
-                    className="text-[#94A3B8] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#4F8CFF]"
+                    className="text-[#A7B5C9] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#5B86FF]"
                   />
                 </div>
                 <h3 className="font-display mt-6 text-xl font-semibold text-white">
                   {item.platform}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">{item.label}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[#A7B5C9]">{item.label}</p>
               </motion.a>
             );
           })}

@@ -28,6 +28,8 @@ export const links = {
   youtube: "https://youtube.com/@heshamjamil-d3t",
   facebook: "https://www.facebook.com/share/1Ny7yf8KSX/?mibextid=wwXIfr",
   instagram: "https://www.instagram.com/heshamjamilfranchisewala/",
+  whatsapp:
+    "https://wa.me/923709028393?text=Hi%20Hesham%2C%20I%20saw%20your%20portfolio%20and%20would%20love%20to%20connect.",
 };
 
 export const nav = [
@@ -41,6 +43,14 @@ export const nav = [
   { label: "Connect", href: "#connect" },
   { label: "Contact", href: "#contact" },
 ];
+
+export const heroTypeLines = [
+  "AI Automation & Workflow Systems",
+  "Founder of Franchiseee.com",
+  "Host of Franchise Insights · 20+ Countries",
+  "High-Converting Websites & AI Agents",
+  "AI Videos, Animations & Brand Graphics",
+] as const;
 
 export const stats = [
   {

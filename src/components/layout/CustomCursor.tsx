@@ -80,10 +80,10 @@ export function CustomCursor() {
         animate={{
           width: hovering ? 52 : 28,
           height: hovering ? 52 : 28,
-          backgroundColor: hovering ? "rgba(79,140,255,0.12)" : "rgba(79,140,255,0)",
+          backgroundColor: hovering ? "rgba(91,134,255,0.12)" : "rgba(91,134,255,0)",
         }}
         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-        className="pointer-events-none fixed z-[100] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#4F8CFF]/60"
+        className="pointer-events-none fixed z-[100] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#5B86FF]/60"
       />
     </>
   );

@@ -18,21 +18,21 @@ export function Skills() {
 
         <Reveal>
           <div className="glass-strong relative mb-6 overflow-hidden rounded-[1.85rem] p-8 sm:p-10">
-            <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#4F8CFF]/[0.12] via-transparent to-[#7A5CFF]/[0.1]" />
-            <div className="animate-pulse-glow pointer-events-none absolute -left-20 top-1/3 -z-10 h-64 w-64 rounded-full bg-[#4F8CFF]/20 blur-3xl" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#5B86FF]/[0.12] via-transparent to-[#7C6DFF]/[0.1]" />
+            <div className="animate-pulse-glow pointer-events-none absolute -left-20 top-1/3 -z-10 h-64 w-64 rounded-full bg-[#5B86FF]/20 blur-3xl" />
 
             <div className="flex flex-col gap-6">
               <div className="max-w-5xl">
-                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#4F8CFF]/30 to-[#7A5CFF]/20 text-[#4F8CFF]">
+                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#5B86FF]/30 to-[#7C6DFF]/20 text-[#5B86FF]">
                   <Sparkles size={26} />
                 </span>
-                <span className="mt-6 block text-[10px] font-semibold uppercase tracking-[0.25em] text-[#8FB4FF]">
+                <span className="mt-6 block text-[10px] font-semibold uppercase tracking-[0.25em] text-[#A9C4FF]">
                   {primarySpecialization.label}
                 </span>
                 <h3 className="font-display mt-2 text-balance text-3xl font-semibold tracking-tight text-white sm:text-4xl">
                   {primarySpecialization.title}
                 </h3>
-                <p className="mt-4 text-pretty text-sm leading-relaxed text-[#9AA8BD] sm:text-base">
+                <p className="mt-4 text-pretty text-sm leading-relaxed text-[#A7B5C9] sm:text-base">
                   {primarySpecialization.description}
                 </p>
               </div>
@@ -40,7 +40,7 @@ export function Skills() {
                 {primarySpecialization.items.map((item) => (
                   <span
                     key={item}
-                    className="rounded-full border border-[#4F8CFF]/20 bg-[#4F8CFF]/[0.08] px-3 py-1.5 text-[11px] font-medium text-[#8FB4FF]"
+                    className="rounded-full border border-[#5B86FF]/20 bg-[#5B86FF]/[0.08] px-3 py-1.5 text-[11px] font-medium text-[#A9C4FF]"
                   >
                     {item}
                   </span>
@@ -63,24 +63,24 @@ export function Skills() {
                 className="surface-card group flex h-full flex-col rounded-[1.6rem] p-6 sm:p-8"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/[0.04] text-[#4F8CFF] transition-transform duration-300 group-hover:scale-110">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/[0.04] text-[#5B86FF] transition-transform duration-300 group-hover:scale-110">
                     <Icon size={20} />
                   </span>
-                  <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#4F8CFF]/70">
+                  <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#5B86FF]/70">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                 </div>
                 <h3 className="font-display mt-6 text-balance text-2xl font-semibold tracking-tight text-white">
                   {category.title}
                 </h3>
-                <p className="mt-3 text-pretty text-sm leading-relaxed text-[#9AA8BD] sm:text-[15px]">
+                <p className="mt-3 text-pretty text-sm leading-relaxed text-[#A7B5C9] sm:text-[15px]">
                   {category.description}
                 </p>
                 <div className="mt-6 flex flex-wrap gap-1.5">
                   {category.items.map((item) => (
                     <span
                       key={item}
-                      className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[10px] font-medium text-[#9AA8BD]"
+                      className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[10px] font-medium text-[#A7B5C9]"
                     >
                       {item}
                     </span>

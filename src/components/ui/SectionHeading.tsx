@@ -22,8 +22,8 @@ export function SectionHeading({
       )}
     >
       <Reveal>
-        <span className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9AA8BD]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#4F8CFF] shadow-[0_0_8px_#4F8CFF]" />
+        <span className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A7B5C9]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#5B86FF] shadow-[0_0_8px_#5B86FF]" />
           {eyebrow}
         </span>
       </Reveal>
@@ -36,7 +36,7 @@ export function SectionHeading({
         <Reveal delay={0.16} className="w-full">
           <p
             className={cn(
-              "mx-auto max-w-3xl text-pretty text-base leading-[1.75] text-[#9AA8BD] sm:text-lg",
+              "mx-auto max-w-3xl text-pretty text-base leading-[1.75] text-[#A7B5C9] sm:text-lg",
               align === "center" ? "" : "mx-0"
             )}
           >

@@ -49,26 +49,26 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       className={cn(
         "surface-card group flex h-full flex-col rounded-[1.7rem] p-6 sm:p-7",
         featured
-          ? "border-[#4F8CFF]/25 shadow-[0_24px_70px_-40px_rgba(79,140,255,0.55)] md:col-span-2 md:p-9"
+          ? "border-[#5B86FF]/25 shadow-[0_24px_70px_-40px_rgba(91,134,255,0.55)] md:col-span-2 md:p-9"
           : ""
       )}
     >
-      <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#4F8CFF]/10 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
+      <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#5B86FF]/10 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
 
       <div className="relative flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#4F8CFF]/70">
+          <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#5B86FF]/70">
             {String(index).padStart(2, "0")}
           </span>
           {featured && (
-            <span className="rounded-full border border-[#4F8CFF]/30 bg-[#4F8CFF]/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8FB4FF]">
+            <span className="rounded-full border border-[#5B86FF]/30 bg-[#5B86FF]/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#A9C4FF]">
               Featured
             </span>
           )}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {project.status !== "in-progress" && (
-            <span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#94A3B8]">
+            <span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#A7B5C9]">
               {project.category}
             </span>
           )}
@@ -86,7 +86,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       </h3>
       <p
         className={cn(
-          "relative mt-3 flex-1 text-pretty leading-relaxed text-[#94A3B8]",
+          "relative mt-3 flex-1 text-pretty leading-relaxed text-[#A7B5C9]",
           featured ? "max-w-4xl text-base sm:text-lg" : "text-sm sm:text-[15px]"
         )}
       >
@@ -97,7 +97,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         {project.tags.map((tag) => (
           <span
             key={tag}
-            className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[10px] font-medium text-[#94A3B8]"
+            className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[10px] font-medium text-[#A7B5C9]"
           >
             {tag}
           </span>
@@ -110,7 +110,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             href={project.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#4F8CFF] to-[#7A5CFF] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_0_24px_rgba(79,140,255,0.28)] transition-all duration-300 hover:shadow-[0_0_32px_rgba(79,140,255,0.45)]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#4F78F5] via-[#5B86FF] to-[#6D63F2] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_0_24px_rgba(91,134,255,0.34)] transition-all duration-300 hover:shadow-[0_0_32px_rgba(91,134,255,0.5)]"
           >
             {project.ctaLabel}
             <ArrowUpRight
@@ -129,7 +129,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             href={project.secondaryHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:border-[#4F8CFF]/40 hover:bg-[#4F8CFF]/10"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:border-[#5B86FF]/40 hover:bg-[#5B86FF]/10"
           >
             <Play size={13} />
             {project.secondaryCtaLabel}
@@ -162,8 +162,8 @@ export function Projects() {
               className={cn(
                 "rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-300 sm:text-sm",
                 filter === item
-                  ? "border-transparent bg-gradient-to-r from-[#4F8CFF] to-[#7A5CFF] text-white shadow-[0_0_20px_rgba(79,140,255,0.35)]"
-                  : "border-white/10 bg-white/[0.02] text-[#94A3B8] hover:border-white/20 hover:text-white"
+                  ? "border-transparent bg-gradient-to-r from-[#4F78F5] via-[#5B86FF] to-[#6D63F2] text-white shadow-[0_0_22px_rgba(91,134,255,0.42)]"
+                  : "border-white/10 bg-white/[0.02] text-[#A7B5C9] hover:border-white/20 hover:text-white"
               )}
             >
               {item}
@@ -200,7 +200,7 @@ export function Projects() {
             <h3 className="font-display text-balance text-3xl font-semibold text-white sm:text-4xl">
               Follow the work as it ships
             </h3>
-            <p className="mt-4 text-pretty text-base leading-relaxed text-[#94A3B8]">
+            <p className="mt-4 text-pretty text-base leading-relaxed text-[#A7B5C9]">
               Product updates, Franchise Insights interviews, and behind-the-scenes
               builds are shared across these channels.
             </p>
@@ -219,22 +219,22 @@ export function Projects() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.4 }}
                   transition={{ delay: i * 0.06, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                  className="group flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.02] px-5 py-4 transition-colors duration-300 hover:border-[#4F8CFF]/30"
+                  className="group flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.02] px-5 py-4 transition-colors duration-300 hover:border-[#5B86FF]/30"
                 >
                   <div className="flex min-w-0 items-center gap-4">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.04] text-[#4F8CFF] transition-transform duration-300 group-hover:scale-110">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.04] text-[#5B86FF] transition-transform duration-300 group-hover:scale-110">
                       <Icon size={16} />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-base font-semibold text-white transition-colors duration-300 group-hover:text-[#4F8CFF]">
+                      <p className="text-base font-semibold text-white transition-colors duration-300 group-hover:text-[#5B86FF]">
                         {social.platform}
                       </p>
-                      <p className="text-xs text-[#94A3B8]">{social.label}</p>
+                      <p className="text-xs text-[#A7B5C9]">{social.label}</p>
                     </div>
                   </div>
                   <ArrowUpRight
                     size={16}
-                    className="shrink-0 text-[#94A3B8] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1 group-hover:text-[#4F8CFF]"
+                    className="shrink-0 text-[#A7B5C9] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1 group-hover:text-[#5B86FF]"
                   />
                 </motion.a>
               );
