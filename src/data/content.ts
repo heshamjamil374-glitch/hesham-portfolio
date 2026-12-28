@@ -28,6 +28,8 @@ export const links = {
   youtube: "https://youtube.com/@heshamjamil-d3t",
   facebook: "https://www.facebook.com/share/1Ny7yf8KSX/?mibextid=wwXIfr",
   instagram: "https://www.instagram.com/heshamjamilfranchisewala/",
+  whatsapp:
+    "https://wa.me/923709028393?text=Hi%20Hesham%2C%20I%20saw%20your%20portfolio%20and%20would%20love%20to%20connect.",
 };
 
 export const nav = [

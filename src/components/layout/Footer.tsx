@@ -17,7 +17,7 @@ const socialIcons = {
 export function Footer() {
   return (
     <footer className="relative border-t border-white/[0.08]">
-      <div className="container-px mx-auto max-w-[87.5rem] py-16">
+      <div className="container-px mx-auto max-w-[87.5rem] py-16 pb-28 sm:pb-24">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="flex flex-col items-start gap-4">
             <a href="#home" className="font-display text-2xl font-semibold tracking-tight text-white">
