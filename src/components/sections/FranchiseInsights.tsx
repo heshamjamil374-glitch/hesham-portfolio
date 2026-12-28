@@ -20,15 +20,15 @@ export function FranchiseInsights() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.15fr_0.85fr]">
           <Reveal>
             <div className="glass-strong relative overflow-hidden rounded-[1.85rem] p-8 sm:p-10">
-              <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#7A5CFF]/20 blur-3xl" />
-              <div className="absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-[#4F8CFF]/15 blur-3xl" />
+              <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#7C6DFF]/20 blur-3xl" />
+              <div className="absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-[#5B86FF]/15 blur-3xl" />
 
               <div className="relative flex items-center gap-3">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#4F8CFF]/30 to-[#7A5CFF]/20 text-[#8FB4FF]">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#5B86FF]/30 to-[#7C6DFF]/20 text-[#A9C4FF]">
                   <Mic2 size={22} />
                 </span>
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8FB4FF]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A9C4FF]">
                     Interview series
                   </p>
                   <h3 className="font-display text-2xl font-semibold text-white sm:text-3xl">
@@ -37,7 +37,7 @@ export function FranchiseInsights() {
                 </div>
               </div>
 
-              <p className="relative mt-6 max-w-3xl text-pretty text-base leading-[1.8] text-[#C5D0E0] sm:text-lg">
+              <p className="relative mt-6 max-w-3xl text-pretty text-base leading-[1.8] text-[#D3DDEC] sm:text-lg">
                 I interview franchise founders, executives, consultants, and
                 business leaders from around the world. Watch the conversations
                 on YouTube, then follow the same series on LinkedIn and Facebook.
@@ -80,7 +80,7 @@ export function FranchiseInsights() {
             {franchiseInsights.highlights.map((item, index) => (
               <Reveal key={item.title} delay={index * 0.06}>
                 <div className="surface-card h-full rounded-[1.5rem] p-6">
-                  <div className="mb-3 flex items-center gap-2 text-[#4F8CFF]">
+                  <div className="mb-3 flex items-center gap-2 text-[#5B86FF]">
                     <Globe2 size={16} />
                     <span className="font-mono text-xs tracking-[0.18em]">
                       {String(index + 1).padStart(2, "0")}
@@ -89,7 +89,7 @@ export function FranchiseInsights() {
                   <h3 className="font-display text-balance text-xl font-semibold text-white">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-pretty text-sm leading-relaxed text-[#9AA8BD]">
+                  <p className="mt-2 text-pretty text-sm leading-relaxed text-[#A7B5C9]">
                     {item.text}
                   </p>
                 </div>

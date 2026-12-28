@@ -42,6 +42,14 @@ export const nav = [
   { label: "Contact", href: "#contact" },
 ];
 
+export const heroTypeLines = [
+  "AI Automation & Workflow Systems",
+  "Founder of Franchiseee.com",
+  "Host of Franchise Insights · 20+ Countries",
+  "High-Converting Websites & AI Agents",
+  "AI Videos, Animations & Brand Graphics",
+] as const;
+
 export const stats = [
   {
     label: "Countries",

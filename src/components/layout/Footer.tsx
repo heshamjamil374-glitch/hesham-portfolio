@@ -23,17 +23,17 @@ export function Footer() {
             <a href="#home" className="font-display text-2xl font-semibold tracking-tight text-white">
               Hesham<span className="text-gradient">.</span>
             </a>
-            <p className="max-w-md text-sm leading-relaxed text-[#9AA8BD]">
+            <p className="max-w-md text-sm leading-relaxed text-[#A7B5C9]">
               {identity.role}
               <span className="mt-1 block">Founder of {identity.founderOf}</span>
               <span className="mt-1 block">Host of {identity.hostOf}</span>
               <span className="mt-1 block">{identity.location} · Working globally</span>
             </p>
             <div className="flex flex-col gap-2 text-sm">
-              <a href={links.email} className="text-white transition-colors hover:text-[#8FB4FF]">
+              <a href={links.email} className="text-white transition-colors hover:text-[#A9C4FF]">
                 {identity.email}
               </a>
-              <a href={links.emailAlt} className="text-white transition-colors hover:text-[#8FB4FF]">
+              <a href={links.emailAlt} className="text-white transition-colors hover:text-[#A9C4FF]">
                 {identity.emailAlt}
               </a>
             </div>
@@ -42,7 +42,7 @@ export function Footer() {
                 href={links.calendly}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#4F8CFF] to-[#7A5CFF] px-4 py-2.5 text-sm font-semibold text-white"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#4F78F5] via-[#5B86FF] to-[#6D63F2] px-4 py-2.5 text-sm font-semibold text-white"
               >
                 <CalendarDays size={14} />
                 Book a call
@@ -58,7 +58,7 @@ export function Footer() {
           </div>
 
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
-            <nav className="flex flex-col gap-2 text-sm text-[#9AA8BD]">
+            <nav className="flex flex-col gap-2 text-sm text-[#A7B5C9]">
               <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">
                 Explore
               </p>
@@ -80,7 +80,7 @@ export function Footer() {
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 text-sm text-[#9AA8BD] transition-colors hover:text-white"
+                    className="flex items-center gap-3 text-sm text-[#A7B5C9] transition-colors hover:text-white"
                   >
                     <Icon size={15} />
                     {social.platform}
@@ -92,10 +92,10 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/[0.06] pt-6 sm:flex-row sm:items-center">
-          <p className="text-xs text-[#5b6b85]">
+          <p className="text-xs text-[#6B7C96]">
             © {new Date().getFullYear()} {identity.name}. All rights reserved.
           </p>
-          <p className="text-xs text-[#5b6b85]">{identity.location}</p>
+          <p className="text-xs text-[#6B7C96]">{identity.location}</p>
         </div>
       </div>
     </footer>

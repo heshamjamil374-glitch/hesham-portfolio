@@ -27,16 +27,16 @@ export function Services() {
               className={cn(
                 "surface-card group flex h-full flex-col rounded-[1.7rem] p-6 sm:p-8",
                 service.featured &&
-                  "md:col-span-2 border-[#4F8CFF]/25 shadow-[0_24px_70px_-40px_rgba(79,140,255,0.55)] sm:p-10"
+                  "md:col-span-2 border-[#5B86FF]/25 shadow-[0_24px_70px_-40px_rgba(91,134,255,0.55)] sm:p-10"
               )}
             >
-              <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#4F8CFF]/10 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
+              <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#5B86FF]/10 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
 
               <div className="relative flex items-center justify-between gap-3">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#4F8CFF]/25 to-[#7A5CFF]/15 text-[#8FB4FF] transition-transform duration-300 group-hover:scale-110">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#5B86FF]/25 to-[#7C6DFF]/15 text-[#A9C4FF] transition-transform duration-300 group-hover:scale-110">
                   <service.icon size={20} />
                 </span>
-                <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#4F8CFF]/70">
+                <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#5B86FF]/70">
                   {String(index + 1).padStart(2, "0")}
                 </span>
               </div>
@@ -49,12 +49,12 @@ export function Services() {
               >
                 {service.title}
               </h3>
-              <p className="relative mt-3 text-pretty text-sm font-medium leading-relaxed text-[#8FB4FF] sm:text-[15px]">
+              <p className="relative mt-3 text-pretty text-sm font-medium leading-relaxed text-[#A9C4FF] sm:text-[15px]">
                 {service.outcome}
               </p>
               <p
                 className={cn(
-                  "relative mt-3 flex-1 text-pretty leading-relaxed text-[#9AA8BD]",
+                  "relative mt-3 flex-1 text-pretty leading-relaxed text-[#A7B5C9]",
                   service.featured ? "text-base sm:text-lg" : "text-sm sm:text-[15px]"
                 )}
               >
@@ -65,7 +65,7 @@ export function Services() {
                 {service.items.map((item) => (
                   <span
                     key={item}
-                    className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[10px] font-medium text-[#9AA8BD]"
+                    className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[10px] font-medium text-[#A7B5C9]"
                   >
                     {item}
                   </span>
@@ -74,7 +74,7 @@ export function Services() {
 
               <a
                 href="#contact"
-                className="relative mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-white transition-colors hover:text-[#8FB4FF]"
+                className="relative mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-white transition-colors hover:text-[#A9C4FF]"
               >
                 Discuss this for your business
                 <ArrowUpRight

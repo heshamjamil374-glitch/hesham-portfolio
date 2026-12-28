@@ -79,7 +79,7 @@ export function Navbar() {
           )}
         >
           <a href="#home" className="group flex items-center gap-2.5">
-            <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#4F8CFF] to-[#7A5CFF] font-display text-sm font-bold text-white shadow-[0_0_20px_rgba(79,140,255,0.45)] transition-transform duration-300 group-hover:scale-105">
+            <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#4F78F5] to-[#6D63F2] font-display text-sm font-bold text-white shadow-[0_0_22px_rgba(91,134,255,0.5)] transition-transform duration-300 group-hover:scale-105">
               HJ
             </span>
             <span className="font-display hidden text-lg font-bold tracking-tight text-white sm:inline">
@@ -96,7 +96,7 @@ export function Navbar() {
                   "group relative rounded-full px-3 py-2 text-sm font-medium transition-colors",
                   active === item.href
                     ? "text-white"
-                    : "text-[#94A3B8] hover:text-white"
+                    : "text-[#A7B5C9] hover:text-white"
                 )}
               >
                 {active === item.href && (
@@ -107,7 +107,7 @@ export function Navbar() {
                   />
                 )}
                 <span className="relative z-10">{item.label}</span>
-                <span className="absolute bottom-1 left-1/2 h-px w-0 -translate-x-1/2 bg-gradient-to-r from-[#4F8CFF] to-[#00C8FF] transition-all duration-300 group-hover:w-5" />
+                <span className="absolute bottom-1 left-1/2 h-px w-0 -translate-x-1/2 bg-gradient-to-r from-[#5B86FF] to-[#2AD8D0] transition-all duration-300 group-hover:w-5" />
               </a>
             ))}
           </nav>
@@ -116,7 +116,7 @@ export function Navbar() {
             href={links.calendly}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-shine hidden rounded-full bg-gradient-to-r from-[#4F8CFF] to-[#7A5CFF] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_24px_rgba(79,140,255,0.35)] transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_32px_rgba(79,140,255,0.55)] lg:inline-flex"
+            className="btn-shine hidden rounded-full bg-gradient-to-r from-[#4F78F5] via-[#5B86FF] to-[#6D63F2] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_26px_rgba(91,134,255,0.42)] transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_34px_rgba(91,134,255,0.58)] lg:inline-flex"
           >
             Book a call →
           </a>
@@ -147,7 +147,7 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={handleMobileNav(item.href)}
-                  className="rounded-xl px-4 py-3 text-sm font-medium text-[#D6DEEA] transition-colors hover:bg-white/[0.06] hover:text-white"
+                  className="rounded-xl px-4 py-3 text-sm font-medium text-[#DCE5F2] transition-colors hover:bg-white/[0.06] hover:text-white"
                 >
                   {item.label}
                 </a>
@@ -157,7 +157,7 @@ export function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className="mt-2 rounded-full bg-gradient-to-r from-[#4F8CFF] to-[#7A5CFF] px-5 py-3 text-center text-sm font-semibold text-white"
+                className="mt-2 rounded-full bg-gradient-to-r from-[#4F78F5] via-[#5B86FF] to-[#6D63F2] px-5 py-3 text-center text-sm font-semibold text-white"
               >
                 Book a call →
               </a>

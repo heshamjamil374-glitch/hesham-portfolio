@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, CalendarDays, Mail, MapPin } from "lucide-react";
 import { ProfileVisual } from "./ProfileVisual";
+import { TypewriterStrip } from "./TypewriterStrip";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { identity, links, stats } from "@/data/content";
 
@@ -23,8 +24,9 @@ export function Hero() {
       className="relative flex min-h-screen items-center overflow-hidden pt-36 pb-24 sm:pt-40 sm:pb-28"
     >
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
-        <div className="absolute left-[8%] top-[18%] h-[46%] w-[36%] rounded-full bg-[radial-gradient(circle,rgba(79,140,255,0.14),transparent_70%)] blur-[100px]" />
-        <div className="absolute right-[6%] top-[30%] h-[42%] w-[34%] rounded-full bg-[radial-gradient(circle,rgba(122,92,255,0.11),transparent_70%)] blur-[110px]" />
+        <div className="absolute left-[8%] top-[18%] h-[46%] w-[36%] rounded-full bg-[radial-gradient(circle,rgba(91,134,255,0.18),transparent_70%)] blur-[100px]" />
+        <div className="absolute right-[6%] top-[30%] h-[42%] w-[34%] rounded-full bg-[radial-gradient(circle,rgba(124,109,255,0.14),transparent_70%)] blur-[110px]" />
+        <div className="absolute left-[42%] top-[58%] h-[28%] w-[28%] rounded-full bg-[radial-gradient(circle,rgba(52,211,153,0.1),transparent_70%)] blur-[90px]" />
       </div>
 
       <div className="container-px mx-auto w-full max-w-[87.5rem]">
@@ -44,14 +46,20 @@ export function Hero() {
               initial="hidden"
               animate="visible"
               variants={fadeUp}
-              className="mb-7 inline-flex flex-col items-start gap-1 rounded-2xl glass px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9AA8BD] sm:flex-row sm:items-center sm:gap-2 sm:rounded-full sm:py-1.5"
+              className="mb-7 inline-flex flex-col items-start gap-1 rounded-2xl glass px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#A7B5C9] sm:flex-row sm:items-center sm:gap-2 sm:rounded-full sm:py-1.5"
             >
               <span className="inline-flex items-center gap-2">
-                <MapPin size={13} className="text-[#4F8CFF]" />
+                <MapPin size={13} className="text-[#5B86FF]" />
                 {identity.location}
               </span>
               <span className="hidden text-white/25 sm:inline">·</span>
-              <span>Available for client work</span>
+              <span className="inline-flex items-center gap-2">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34D399] opacity-55" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#34D399]" />
+                </span>
+                Available for client work
+              </span>
             </motion.div>
 
             <motion.h1
@@ -74,12 +82,21 @@ export function Hero() {
               AI systems that save businesses time.
             </motion.p>
 
-            <motion.p
+            <motion.div
               custom={3}
               initial="hidden"
               animate="visible"
               variants={fadeUp}
-              className="mt-6 max-w-2xl text-pretty text-base leading-[1.75] text-[#C5D0E0] sm:text-lg"
+            >
+              <TypewriterStrip />
+            </motion.div>
+
+            <motion.p
+              custom={4}
+              initial="hidden"
+              animate="visible"
+              variants={fadeUp}
+              className="mt-6 max-w-2xl text-pretty text-base leading-[1.75] text-[#D3DDEC] sm:text-lg"
             >
               I build growth systems — AI automation, agents, websites, graphics,
               and video — that recover leads, remove repetitive work, and help
@@ -87,11 +104,11 @@ export function Hero() {
             </motion.p>
 
             <motion.div
-              custom={4}
+              custom={5}
               initial="hidden"
               animate="visible"
               variants={fadeUp}
-              className="mt-5 flex flex-col gap-1 text-sm font-medium leading-relaxed text-[#9AA8BD] sm:text-base"
+              className="mt-5 flex flex-col gap-1 text-sm font-medium leading-relaxed text-[#A7B5C9] sm:text-base"
             >
               <p>{identity.role}</p>
               <p>
@@ -103,7 +120,7 @@ export function Hero() {
             </motion.div>
 
             <motion.div
-              custom={5}
+              custom={6}
               initial="hidden"
               animate="visible"
               variants={fadeUp}
@@ -120,7 +137,7 @@ export function Hero() {
               </MagneticButton>
               <a
                 href="#projects"
-                className="text-sm font-semibold text-[#9AA8BD] transition-colors hover:text-white"
+                className="text-sm font-semibold text-[#A7B5C9] transition-colors hover:text-white"
               >
                 View real products →
               </a>
@@ -129,7 +146,7 @@ export function Hero() {
         </div>
 
         <motion.div
-          custom={6}
+          custom={7}
           initial="hidden"
           animate="visible"
           variants={fadeUp}
@@ -150,7 +167,7 @@ export function Hero() {
                 {stat.value}
               </p>
               <p className="mt-2.5 text-sm font-semibold text-white/90">{stat.label}</p>
-              <p className="mt-1.5 text-pretty text-xs leading-relaxed text-[#9AA8BD]">{stat.detail}</p>
+              <p className="mt-1.5 text-pretty text-xs leading-relaxed text-[#A7B5C9]">{stat.detail}</p>
             </div>
           ))}
         </motion.div>

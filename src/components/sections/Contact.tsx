@@ -92,7 +92,7 @@ export function Contact() {
 
   const inputClass = (hasError?: string) =>
     cn(
-      "rounded-xl bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-[#5b6b85] outline-none ring-1 ring-white/10 transition-all focus:ring-2 focus:ring-[#4F8CFF]",
+      "rounded-xl bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-[#6B7C96] outline-none ring-1 ring-white/10 transition-all focus:ring-2 focus:ring-[#5B86FF]",
       hasError && "ring-2 ring-red-400/60"
     );
 
@@ -108,12 +108,12 @@ export function Contact() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.92fr_1.08fr]">
           <Reveal direction="right" className="h-full">
             <div className="glass-strong relative flex h-full flex-col gap-8 overflow-hidden rounded-[1.85rem] p-8 sm:p-10">
-              <div className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-[#4F8CFF]/12 blur-3xl" />
+              <div className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-[#5B86FF]/12 blur-3xl" />
 
               <div className="relative">
                 <div className="mb-3 flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#4F8CFF] shadow-[0_0_8px_#4F8CFF]" />
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#4F8CFF]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#5B86FF] shadow-[0_0_8px_#5B86FF]" />
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5B86FF]">
                     Let&apos;s Connect
                   </span>
                 </div>
@@ -121,7 +121,7 @@ export function Contact() {
                   Have a business problem?
                   <span className="mt-1 block">Let&apos;s build the working system.</span>
                 </h3>
-                <p className="mt-4 text-pretty text-sm leading-relaxed text-[#9AA8BD] sm:text-base">
+                <p className="mt-4 text-pretty text-sm leading-relaxed text-[#A7B5C9] sm:text-base">
                   Whether you need missed-call recovery, a custom workflow, a
                   website, graphics and video, or competitor research, I&apos;m
                   open to ambitious work that saves a team real time.
@@ -140,13 +140,13 @@ export function Contact() {
                   <a
                     key={email.value}
                     href={email.href}
-                    className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 transition-colors duration-300 hover:border-[#4F8CFF]/30"
+                    className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 transition-colors duration-300 hover:border-[#5B86FF]/30"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#4F8CFF]/15 text-[#4F8CFF]">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#5B86FF]/15 text-[#5B86FF]">
                       <Mail size={16} />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#9AA8BD]">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#A7B5C9]">
                         {email.label}
                       </p>
                       <p className="text-[13px] font-semibold leading-snug text-white sm:text-sm">
@@ -161,13 +161,13 @@ export function Contact() {
                   href={links.calendly}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 transition-colors duration-300 hover:border-[#4F8CFF]/30"
+                  className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 transition-colors duration-300 hover:border-[#5B86FF]/30"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#4F8CFF]/15 text-[#4F8CFF]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#5B86FF]/15 text-[#5B86FF]">
                     <CalendarDays size={16} />
                   </span>
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#9AA8BD]">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#A7B5C9]">
                       Book a call
                     </p>
                     <p className="text-sm font-semibold text-white">30-minute intro call</p>
@@ -176,13 +176,13 @@ export function Contact() {
 
                 <a
                   href={`tel:${identity.phone}`}
-                  className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 transition-colors duration-300 hover:border-[#4F8CFF]/30"
+                  className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 transition-colors duration-300 hover:border-[#5B86FF]/30"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#4F8CFF]/15 text-[#4F8CFF]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#5B86FF]/15 text-[#5B86FF]">
                     <Phone size={16} />
                   </span>
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#9AA8BD]">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#A7B5C9]">
                       Phone
                     </p>
                     <p className="text-sm font-semibold text-white">{identity.phone}</p>
@@ -190,11 +190,11 @@ export function Contact() {
                 </a>
 
                 <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#4F8CFF]/15 text-[#4F8CFF]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#5B86FF]/15 text-[#5B86FF]">
                     <MapPin size={16} />
                   </span>
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#9AA8BD]">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#A7B5C9]">
                       Based In
                     </p>
                     <p className="text-sm font-semibold text-white">{identity.location}</p>
@@ -205,24 +205,24 @@ export function Contact() {
               <div className="relative rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4">
                 <div className="flex items-center gap-2">
                   <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#00C8FF] opacity-60" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#00C8FF]" />
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34D399] opacity-60" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#34D399]" />
                   </span>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-white">
                     Available For New Projects
                   </p>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-[#9AA8BD]">
+                <p className="mt-2 text-xs leading-relaxed text-[#A7B5C9]">
                   Currently open to selected AI automation, software, media, and
                   digital product opportunities.
                 </p>
               </div>
 
               <div className="relative border-t border-white/10 pt-6">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9AA8BD]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A7B5C9]">
                   Inspect the work
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-[#9AA8BD]">
+                <p className="mt-2 text-sm leading-relaxed text-[#A7B5C9]">
                   Open a channel to review Franchise Insights episodes, AI demos,
                   and published updates before we talk.
                 </p>
@@ -235,20 +235,20 @@ export function Contact() {
                         href={social.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 transition-colors duration-300 hover:border-[#4F8CFF]/30"
+                        className="group flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 transition-colors duration-300 hover:border-[#5B86FF]/30"
                       >
                         <div className="flex min-w-0 items-center gap-3">
-                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.04] text-[#4F8CFF]">
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.04] text-[#5B86FF]">
                             <Icon size={16} />
                           </span>
                           <div className="min-w-0">
                             <p className="text-sm font-semibold text-white">{social.platform}</p>
-                            <p className="truncate text-xs text-[#9AA8BD]">{social.label}</p>
+                            <p className="truncate text-xs text-[#A7B5C9]">{social.label}</p>
                           </div>
                         </div>
                         <ArrowUpRight
                           size={15}
-                          className="shrink-0 text-[#9AA8BD] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#4F8CFF]"
+                          className="shrink-0 text-[#A7B5C9] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#5B86FF]"
                         />
                       </a>
                     );
@@ -262,15 +262,15 @@ export function Contact() {
             <div className="glass-strong relative flex h-full flex-col overflow-hidden rounded-[1.85rem] p-8 sm:p-10">
               <div className="mb-6">
                 <div className="mb-2 flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#4F8CFF] shadow-[0_0_8px_#4F8CFF]" />
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#4F8CFF]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#5B86FF] shadow-[0_0_8px_#5B86FF]" />
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5B86FF]">
                     Start A Conversation
                   </span>
                 </div>
                 <h3 className="font-display text-balance text-2xl font-semibold tracking-tight text-white sm:text-3xl">
                   Send a message
                 </h3>
-                <p className="mt-2 text-pretty text-sm leading-relaxed text-[#9AA8BD]">
+                <p className="mt-2 text-pretty text-sm leading-relaxed text-[#A7B5C9]">
                   Share the details and I&apos;ll get back to you. You can also
                   write directly to either email address.
                 </p>
@@ -279,7 +279,7 @@ export function Contact() {
               <form onSubmit={handleSubmit} className="flex flex-1 flex-col gap-5" noValidate>
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div className="flex flex-col gap-2">
-                    <label htmlFor="name" className="text-xs font-medium text-[#9AA8BD]">
+                    <label htmlFor="name" className="text-xs font-medium text-[#A7B5C9]">
                       Name
                     </label>
                     <input
@@ -293,7 +293,7 @@ export function Contact() {
                     {errors.name && <span className="text-xs text-red-400">{errors.name}</span>}
                   </div>
                   <div className="flex flex-col gap-2">
-                    <label htmlFor="email" className="text-xs font-medium text-[#9AA8BD]">
+                    <label htmlFor="email" className="text-xs font-medium text-[#A7B5C9]">
                       Email
                     </label>
                     <input
@@ -309,7 +309,7 @@ export function Contact() {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="subject" className="text-xs font-medium text-[#9AA8BD]">
+                  <label htmlFor="subject" className="text-xs font-medium text-[#A7B5C9]">
                     Subject
                   </label>
                   <input
@@ -324,7 +324,7 @@ export function Contact() {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="message" className="text-xs font-medium text-[#9AA8BD]">
+                  <label htmlFor="message" className="text-xs font-medium text-[#A7B5C9]">
                     Message
                   </label>
                   <textarea
@@ -353,7 +353,7 @@ export function Contact() {
                     <motion.span
                       initial={{ opacity: 0, x: -8 }}
                       animate={{ opacity: 1, x: 0 }}
-                      className="text-sm font-medium text-[#00C8FF]"
+                      className="text-sm font-medium text-[#2AD8D0]"
                     >
                       Opening your email app…
                     </motion.span>
